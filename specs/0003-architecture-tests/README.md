@@ -23,5 +23,5 @@ Make the Ports & Adapters style executable: every module declares a role (App, D
 | Artifact | Location | State |
 |---|---|---|
 | Requirements | `specs/0003-architecture-tests/requirements.md` | Approved (v2) |
-| Design (ADRs) | `docs/adr/0011` (see `.adr-list`); 0012, 0013 planned | 0011 proposed |
+| Design (ADRs) | `docs/adr/0011`, `0012` (see `.adr-list`); 0013 planned | 0011, 0012 proposed |
 | Tasks | `specs/0003-architecture-tests/tasks.md` | Not started |

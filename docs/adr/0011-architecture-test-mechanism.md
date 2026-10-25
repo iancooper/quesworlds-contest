@@ -12,8 +12,8 @@ Proposed
 
 **Scope**: This ADR decides **how the Ports & Adapters rules are made executable**. It covers how a module declares its role, how the tests find modules, ports and the composition root, which tool reads the code, the concrete banned-API list behind FR2, the rule set and its failure messages, and how each rule is shown to bite (AC8). It does **not** decide how today's violations V1–V5 are fixed. Two later ADRs cover that:
 
-- **ADR-0012** (planned) covers the contest driving port, which takes the orchestration out of `ContestHub` (V4, V5) and moves the dice port into the app (V3).
-- **ADR-0013** (planned) covers the randomness driven adapters: the session-id port (V2), the removal of `ContestResolver.Resolve(frame)` (V1), and whether `DiceRoller` widens or a new module is added. That is the requirements' open question.
+- **ADR-0012** covers the contest driving port, which takes the orchestration out of `ContestHub` (V4, V5), moves the dice port into the app (V3), and deletes the random overload `ContestResolver.Resolve(frame)` (V1).
+- **ADR-0013** (planned) covers the randomness driven adapters: the session-id port (V2), and whether `DiceRoller` widens or a new module is added. That is the requirements' open question.
 
 This ADR comes first because the other two are written in its vocabulary. Its tests are also the failing tests that drive those fixes.
 
@@ -266,8 +266,8 @@ It would be the right choice if the rule set grew past what fits on a slide.
 - Related ADRs:
   - [ADR-0007](0007-session-storage-port.md) and [ADR-0010](0010-contest-frame-storage-port.md): a port belongs to the module that owns the concept it serves. R4 and R5 make this executable.
   - [ADR-0008](0008-session-store-module-composition.md) D4: the composition root is the only place that knows the stores. R7 makes this executable.
-  - ADR-0012 (planned): contest driving port, which fixes V3–V5.
-  - ADR-0013 (planned): randomness driven adapters, which fixes V1 and V2.
+  - [ADR-0012](0012-contest-driving-port.md): contest driving port, which fixes V1 and V3–V5.
+  - ADR-0013 (planned): randomness driven adapters, which fixes V2.
 - External references:
   - Alistair Cockburn, *Hexagonal Architecture* (2005)
   - [Mono.Cecil](https://github.com/jbevain/cecil)
