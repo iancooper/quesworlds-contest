@@ -10,7 +10,10 @@ public sealed class SolutionBuilder
 {
     private readonly List<Module> _modules = [];
 
-    /// <summary>Adds a module; anything not stated is empty, with the plain SDK.</summary>
+    /// <summary>
+    /// Adds a module; anything not stated is empty, with the plain SDK and its assembly found.
+    /// <paramref name="role"/> declares one valid role; <paramref name="declaredRoles"/> states raw values instead.
+    /// </summary>
     public SolutionBuilder WithModule(
         string name,
         ModuleRole? role = null,
@@ -18,16 +21,19 @@ public sealed class SolutionBuilder
         IEnumerable<string>? projectReferences = null,
         IEnumerable<string>? packageReferences = null,
         IEnumerable<string>? frameworkReferences = null,
-        IEnumerable<TypeDefinition>? types = null)
+        IEnumerable<TypeDefinition>? types = null,
+        IEnumerable<string>? declaredRoles = null,
+        bool assemblyFound = true)
     {
         _modules.Add(new Module(
             name,
-            role,
+            declaredRoles?.ToList() ?? (role is null ? [] : [role.Value.ToString()]),
             sdk,
             (projectReferences ?? []).ToList(),
             (packageReferences ?? []).ToList(),
             (frameworkReferences ?? []).ToList(),
-            (types ?? []).ToList()));
+            (types ?? []).ToList(),
+            assemblyFound));
         return this;
     }
 

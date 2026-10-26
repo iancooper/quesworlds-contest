@@ -54,21 +54,17 @@ public static class SolutionLoader
     {
         var project = XDocument.Load(projectPath).Root!;
         var name = Path.GetFileNameWithoutExtension(projectPath);
+        var assemblyPath = Path.Combine(assemblyDirectory, name + ".dll");
 
         return new Module(
             name,
-            ReadRole(project),
+            project.Descendants(ROLE_PROPERTY).Select(e => e.Value.Trim()).ToList(),
             project.Attribute("Sdk")?.Value ?? string.Empty,
             IncludesOf(project, "ProjectReference").Select(p => Path.GetFileNameWithoutExtension(p.Replace('\\', '/'))).ToList(),
             IncludesOf(project, "PackageReference"),
             IncludesOf(project, "FrameworkReference"),
-            LoadTypes(Path.Combine(assemblyDirectory, name + ".dll"), assemblies));
-    }
-
-    private static ModuleRole? ReadRole(XElement project)
-    {
-        var value = project.Descendants(ROLE_PROPERTY).SingleOrDefault()?.Value.Trim();
-        return Enum.TryParse<ModuleRole>(value, out var role) && Enum.IsDefined(role) ? role : null;
+            LoadTypes(assemblyPath, assemblies),
+            File.Exists(assemblyPath));
     }
 
     private static List<string> IncludesOf(XElement project, string element) =>
