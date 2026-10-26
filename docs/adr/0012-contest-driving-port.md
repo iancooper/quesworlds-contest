@@ -10,7 +10,7 @@ Proposed
 
 **Parent Requirement**: [specs/0003-architecture-tests/requirements.md](../../specs/0003-architecture-tests/requirements.md)
 
-**Scope**: This ADR decides **where the contest use case lives and what port drives it**. That covers the new driving port, the module that implements it, where the dice port moves to, and how errors and state changes reach the hub. It fixes violations **V1, V3, V4 and V5**. It does **not** decide how session ids are generated (V2) or which module hosts that adapter. That is [ADR-0013](0013-randomness-driven-adapters.md) (planned). The rules that detect all five violations are [ADR-0011](0011-architecture-test-mechanism.md).
+**Scope**: This ADR decides **where the contest use case lives and what port drives it**. That covers the new driving port, the module that implements it, where the dice port moves to, and how errors and state changes reach the hub. It fixes violations **V1, V3, V4 and V5**. It does **not** decide how session ids are generated (V2) or which module hosts that adapter. That is [ADR-0013](0013-randomness-driven-adapters.md). The rules that detect all five violations are [ADR-0011](0011-architecture-test-mechanism.md).
 
 This ADR **partly supersedes [ADR-0006](0006-diceroller-module.md)**. That ADR decided that *"the web layer orchestrates the interaction between DiceRoller and Resolution"* and that `IDiceRoller` is the DiceRoller module's public interface, for the web layer to use. Both choices were reasonable for keeping `Resolution` deterministic. But they made the web layer the application, which is what this spec's rules forbid. ADR-0006's other decisions stand: an internal `DiceRoller`, `DiceRolls` owned by `Resolution`, and a resolver that is never mocked.
 
@@ -294,7 +294,7 @@ Structural changes come before behavioural ones, per *Tidy First*:
 - Requirements: [specs/0003-architecture-tests/requirements.md](../../specs/0003-architecture-tests/requirements.md), covering FR4, FR6, FR10, AC9, and violations V1, V3, V4, V5
 - Related ADRs:
   - [ADR-0011](0011-architecture-test-mechanism.md): the rules (R2, R4, R5, R7) that go green because of this ADR
-  - [ADR-0013](0013-randomness-driven-adapters.md) (planned): session-id port (V2) and where the randomness adapters live
+  - [ADR-0013](0013-randomness-driven-adapters.md): the session-id port (V2), and `DiceRoller` renamed `Randomness` to host both randomness adapters
   - [ADR-0006](0006-diceroller-module.md): **partly superseded**. The web layer no longer orchestrates DiceRoller and Resolution, and the dice port moves into `Resolution`.
   - [ADR-0004](0004-resolution-module.md): the original `Resolution` design. It loses `Resolve(frame)` and gains `IAmADiceRoller`.
   - [ADR-0007](0007-session-storage-port.md) D2 and D3: `IAmA…` naming and async ports
