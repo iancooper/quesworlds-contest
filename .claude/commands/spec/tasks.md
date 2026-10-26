@@ -24,13 +24,13 @@ Organize tasks to enable incremental development and testing.
 
 ## CRITICAL: TDD Task Format
 
-**MANDATORY**: When creating TEST tasks, you MUST format them to enforce `/test-first` skill usage:
+**MANDATORY**: When creating TEST tasks, you MUST format them to enforce `/tdd:test-first` skill usage:
 
 ### Task Template
 
 ```markdown
 - [ ] **TEST + IMPLEMENT: [Behavior description]**
-  - **USE COMMAND**: `/test-first [behavior description for command]`
+  - **USE COMMAND**: `/tdd:test-first [behavior description for command]`
   - Test location: "[test directory path]"
   - Test file: `[When_condition_should_behavior.cs]`
   - Test should verify:
@@ -46,7 +46,7 @@ Organize tasks to enable incremental development and testing.
 
 ```markdown
 - [ ] **TEST + IMPLEMENT: Rejection with no channels configured acknowledges message**
-  - **USE COMMAND**: `/test-first when rejecting message with no channels configured should acknowledge and log`
+  - **USE COMMAND**: `/tdd:test-first when rejecting message with no channels configured should acknowledge and log`
   - Test location: "tests/Paramore.Brighter.Kafka.Tests/MessagingGateway/Reactor"
   - Test file: `When_rejecting_message_with_no_channels_configured_should_acknowledge_and_log.cs`
   - Test should verify:
@@ -64,7 +64,7 @@ Organize tasks to enable incremental development and testing.
 
 ### Why This Format?
 
-1. **Visible command**: The `/test-first` command is prominently displayed
+1. **Visible command**: The `/tdd:test-first` command is prominently displayed
 2. **Stop sign**: The ⛔ emoji and "STOP HERE" makes the approval gate unmissable
 3. **Single task**: Combines TEST + IMPLEMENT so workflow is clear
 4. **Complete context**: All details needed for test and implementation

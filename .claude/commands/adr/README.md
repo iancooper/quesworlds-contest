@@ -4,7 +4,7 @@ This directory contains Claude Code commands for creating and managing Architect
 
 ## Commands
 
-### `/adr <title>`
+### `/adr:adr <title>`
 
 Creates a new Architecture Decision Record following Brighter's template and conventions.
 
@@ -12,7 +12,7 @@ Creates a new Architecture Decision Record following Brighter's template and con
 
 **Usage:**
 ```bash
-/adr kafka message serialization strategy
+/adr:adr kafka message serialization strategy
 ```
 
 **What it does:**
@@ -43,7 +43,7 @@ The command creates ADRs with these sections:
 
 ## Integration with Specification Workflow
 
-The `/adr` command integrates with the [specification workflow](../spec/README.md):
+The `/adr:adr` command integrates with the [specification workflow](../spec/README.md):
 
 - **Standalone**: Use anytime you need to document an architectural decision
 - **With specs**: Automatically links to current spec and updates `.adr-list`
@@ -85,7 +85,7 @@ Architecture Decision Records capture important design decisions that provide co
 
 **Workflow**:
 1. Create feature branch
-2. Write ADR(s) - use `/adr` command
+2. Write ADR(s) - use `/adr:adr` command
 3. Commit ADR as first commit: `git commit -m "docs: add ADR for [title]"`
 4. Create draft PR for early feedback
 5. Iterate based on feedback
@@ -98,10 +98,10 @@ A single feature might need several ADRs:
 
 ```bash
 # Feature: Kafka Dead Letter Queue
-/adr message serialization strategy       # ADR 0037
-/adr error classification approach        # ADR 0038
-/adr dlq persistence mechanism            # ADR 0039
-/adr retry and requeue strategy           # ADR 0040
+/adr:adr message serialization strategy       # ADR 0037
+/adr:adr error classification approach        # ADR 0038
+/adr:adr dlq persistence mechanism            # ADR 0039
+/adr:adr retry and requeue strategy           # ADR 0040
 ```
 
 Each ADR is:
@@ -113,7 +113,7 @@ Each ADR is:
 ## Example Session
 
 ```bash
-$ /adr kafka message serialization strategy
+$ /adr:adr kafka message serialization strategy
 
 Scanning docs/adr/ for next sequence number...
 Next ADR: 0037
@@ -181,7 +181,7 @@ Brighter/
 
 ## Related Commands
 
-- **`/spec:design [focus-area]`** - Same as `/adr` but within spec workflow context
+- **`/spec:design [focus-area]`** - Same as `/adr:adr` but within spec workflow context
 - **`/spec:review design [NNNN]`** - Review a specific ADR
 - **`/spec:approve design [NNNN]`** - Approve an ADR (changes status to "Accepted")
 - **`/spec:status`** - Shows all specs and their ADR status

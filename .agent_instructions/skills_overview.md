@@ -12,9 +12,9 @@ Skills are slash commands that automate multi-step workflows and enforce Brighte
 
 | Skill | Purpose | Usage |
 |-------|---------|-------|
-| `/test-first` | TDD with mandatory approval | `/test-first <behavior description>` |
-| `/tidy-first` | Separate refactoring from features | `/tidy-first <change description>` |
-| `/adr` | Create Architecture Decision Record | `/adr <title>` |
+| `/tdd:test-first` | TDD with mandatory approval | `/tdd:test-first <behavior description>` |
+| `/refactor:tidy-first` | Separate refactoring from features | `/refactor:tidy-first <change description>` |
+| `/adr:adr` | Create Architecture Decision Record | `/adr:adr <title>` |
 
 ### Specification Workflow Skills
 
@@ -38,22 +38,22 @@ Skills are slash commands that automate multi-step workflows and enforce Brighte
 └────────────────────────────────────────────────────────────────┘
 
 🧪 TEST-DRIVEN DEVELOPMENT
-   /test-first <behavior>
+   /tdd:test-first <behavior>
    • Write test → Approve → Implement → Refactor
    • Enforces mandatory approval before implementation
-   • Example: /test-first when message fails it should retry
+   • Example: /tdd:test-first when message fails it should retry
 
 🏗️  REFACTORING
-   /tidy-first <change>
+   /refactor:tidy-first <change>
    • Separate structural changes from behavioral changes
    • Creates two commits: refactor + feat/fix/perf
-   • Example: /tidy-first optimize message processing
+   • Example: /refactor:tidy-first optimize message processing
 
 📋 ARCHITECTURE DECISIONS
-   /adr <title>
+   /adr:adr <title>
    • Auto-numbered, properly formatted ADRs
    • Links to current spec if applicable
-   • Example: /adr kafka error handling strategy
+   • Example: /adr:adr kafka error handling strategy
 
 📐 SPECIFICATION WORKFLOW
    /spec:requirements [issue]    → Capture requirements
@@ -72,7 +72,7 @@ Skills are slash commands that automate multi-step workflows and enforce Brighte
                     ┌─────────┴─────────┐
                    YES                 NO
                     │                   │
-                 /adr                   ↓
+                 /adr:adr                   ↓
                                 Adding behavior?
                                        │
                             ┌──────────┴──────────┐
@@ -84,14 +84,14 @@ Skills are slash commands that automate multi-step workflows and enforce Brighte
                     ┌───────┴───────┐            │
                   YES              NO             │
                     │               │             │
-              /tidy-first     /test-first   /tidy-first
+              /refactor:tidy-first     /tdd:test-first   /refactor:tidy-first
 ```
 
 ## Enforcement of Brighter Practices
 
 Each skill enforces specific practices from `.agent_instructions/`:
 
-### `/test-first` → testing.md
+### `/tdd:test-first` → testing.md
 
 **Enforces**:
 - Red-Green-Refactor TDD cycle
@@ -103,7 +103,7 @@ Each skill enforces specific practices from `.agent_instructions/`:
 
 **Reference**: [testing.md](testing.md) lines 11-26
 
-### `/adr` → documentation.md
+### `/adr:adr` → documentation.md
 
 **Enforces**:
 - Proper ADR numbering sequence
@@ -114,7 +114,7 @@ Each skill enforces specific practices from `.agent_instructions/`:
 
 **Reference**: [documentation.md](documentation.md) lines 49-62
 
-### `/tidy-first` → code_style.md
+### `/refactor:tidy-first` → code_style.md
 
 **Enforces**:
 - Separation of structural from behavioral changes
@@ -131,20 +131,20 @@ Each skill enforces specific practices from `.agent_instructions/`:
 
 ```bash
 # 1. Write test first
-/test-first when message timeout occurs it should retry with backoff
+/tdd:test-first when message timeout occurs it should retry with backoff
 
 # 2. Repeat for each behavior
-/test-first when max retries reached it should send to dead letter queue
+/tdd:test-first when max retries reached it should send to dead letter queue
 
 # 3. Document decision if significant
-/adr retry strategy for message processing
+/adr:adr retry strategy for message processing
 ```
 
 ### Workflow 2: Add Feature (Code Needs Cleanup)
 
 ```bash
 # 1. Clean up and add feature in one workflow
-/tidy-first add retry logic with exponential backoff
+/refactor:tidy-first add retry logic with exponential backoff
 
 # Output: Two commits
 #   - refactor: simplify error handling structure
@@ -160,7 +160,7 @@ Each skill enforces specific practices from `.agent_instructions/`:
 # 2. Review and approve requirements
 /spec:approve requirements
 
-# 3. Create design ADRs (uses /adr internally)
+# 3. Create design ADRs (uses /adr:adr internally)
 /spec:design message-serialization
 /spec:design error-handling
 /spec:approve design
@@ -169,7 +169,7 @@ Each skill enforces specific practices from `.agent_instructions/`:
 /spec:tasks
 /spec:approve tasks
 
-# 5. Implement (uses /test-first approach)
+# 5. Implement (uses /tdd:test-first approach)
 /spec:implement
 
 # 6. Check progress
@@ -180,7 +180,7 @@ Each skill enforces specific practices from `.agent_instructions/`:
 
 ```bash
 # Refactor without adding features
-/tidy-first simplify nested conditionals in KafkaConsumer
+/refactor:tidy-first simplify nested conditionals in KafkaConsumer
 
 # Output: Single commit
 #   - refactor: simplify nested conditionals in KafkaConsumer
@@ -218,7 +218,7 @@ Each skill enforces specific practices from `.agent_instructions/`:
 
 ## Comparison: Manual vs Skill-Guided
 
-### TDD Without `/test-first`
+### TDD Without `/tdd:test-first`
 
 ```
 ❌ Manual Process:
@@ -233,11 +233,11 @@ Each skill enforces specific practices from `.agent_instructions/`:
 Risk: Easy to skip approval or go straight to implementation
 ```
 
-### TDD With `/test-first`
+### TDD With `/tdd:test-first`
 
 ```
 ✅ Skill-Guided:
-1. Type: /test-first <behavior>
+1. Type: /tdd:test-first <behavior>
 2. Claude writes test following all conventions
 3. Mandatory approval gate (can't proceed without it)
 4. Claude implements minimum code
@@ -247,7 +247,7 @@ Risk: Easy to skip approval or go straight to implementation
 Benefit: Impossible to skip approval, all conventions followed
 ```
 
-### Creating ADR Without `/adr`
+### Creating ADR Without `/adr:adr`
 
 ```
 ❌ Manual Process:
@@ -262,11 +262,11 @@ Benefit: Impossible to skip approval, all conventions followed
 Risk: Numbering conflicts, inconsistent format, missing sections
 ```
 
-### Creating ADR With `/adr`
+### Creating ADR With `/adr:adr`
 
 ```
 ✅ Skill-Guided:
-1. Type: /adr <title>
+1. Type: /adr:adr <title>
 2. Claude auto-numbers correctly
 3. Claude checks for spec linking
 4. Claude prompts for all sections
@@ -276,7 +276,7 @@ Risk: Numbering conflicts, inconsistent format, missing sections
 Benefit: Consistent ADRs, no numbering errors, proper tracking
 ```
 
-### Refactoring Without `/tidy-first`
+### Refactoring Without `/refactor:tidy-first`
 
 ```
 ❌ Manual Process:
@@ -289,11 +289,11 @@ Benefit: Consistent ADRs, no numbering errors, proper tracking
 Risk: Mixed commits hard to review, unclear git history
 ```
 
-### Refactoring With `/tidy-first`
+### Refactoring With `/refactor:tidy-first`
 
 ```
 ✅ Skill-Guided:
-1. Type: /tidy-first <change>
+1. Type: /refactor:tidy-first <change>
 2. Claude categorizes: structural vs behavioral
 3. Get your approval of categorization
 4. Structural commit (tests validate no behavior change)
@@ -307,10 +307,10 @@ Benefit: Easy review, clear history, safer refactoring
 
 ### Getting Started
 
-1. **Start simple**: Try `/test-first` for your next small feature
+1. **Start simple**: Try `/tdd:test-first` for your next small feature
 2. **Read the output**: Skills explain what they're doing and why
 3. **Trust the process**: The approval gates are there for good reasons
-4. **Combine skills**: Use `/adr` then `/test-first` for feature development
+4. **Combine skills**: Use `/adr:adr` then `/tdd:test-first` for feature development
 
 ### Best Practices
 
@@ -331,7 +331,7 @@ A: Skills ask for approval - tell Claude to adjust categorization.
 A: No, and that's the point - approvals prevent mistakes.
 
 **Q: Do skills work with existing code?**
-A: Yes! `/tidy-first` is specifically for working with existing code.
+A: Yes! `/refactor:tidy-first` is specifically for working with existing code.
 
 ## Next Steps
 
