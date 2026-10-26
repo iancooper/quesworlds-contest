@@ -54,8 +54,8 @@ public class When_loading_the_solution_should_find_every_production_module_with_
         // Assert
         Assert.Equal(ModuleRole.DrivingAdapter, web.Role);
         Assert.Equal("Microsoft.NET.Sdk.Web", web.Sdk);
-        Assert.Contains("QuestWorlds.InMemorySessionStore", web.ProjectReferences);
-        Assert.Contains("QuestWorlds.SqliteSessionStore", web.ProjectReferences);
+        Assert.Contains(web.ProjectReferences, r => r.Name == "QuestWorlds.InMemorySessionStore");
+        Assert.Contains(web.ProjectReferences, r => r.Name == "QuestWorlds.SqliteSessionStore");
     }
 
     [Fact]

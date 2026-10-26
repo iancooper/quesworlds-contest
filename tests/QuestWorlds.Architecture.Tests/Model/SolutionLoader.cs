@@ -60,7 +60,7 @@ public static class SolutionLoader
             name,
             project.Descendants(ROLE_PROPERTY).Select(e => e.Value.Trim()).ToList(),
             project.Attribute("Sdk")?.Value ?? string.Empty,
-            IncludesOf(project, "ProjectReference").Select(p => Path.GetFileNameWithoutExtension(p.Replace('\\', '/'))).ToList(),
+            IncludesOf(project, "ProjectReference").Select(ProjectReference.FromInclude).ToList(),
             IncludesOf(project, "PackageReference"),
             IncludesOf(project, "FrameworkReference"),
             LoadTypes(assemblyPath, assemblies),

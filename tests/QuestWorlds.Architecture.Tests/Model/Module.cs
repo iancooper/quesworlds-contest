@@ -8,7 +8,7 @@ namespace QuestWorlds.Architecture.Tests.Model;
 /// <param name="Name">The project name, which is also the assembly name.</param>
 /// <param name="DeclaredRoles">Every <c>QuestWorldsModuleRole</c> value found in the project file, as written.</param>
 /// <param name="Sdk">The project's SDK, such as <c>Microsoft.NET.Sdk</c>.</param>
-/// <param name="ProjectReferences">Names of referenced projects.</param>
+/// <param name="ProjectReferences">Referenced projects, each with its name and path.</param>
 /// <param name="PackageReferences">Names of referenced packages.</param>
 /// <param name="FrameworkReferences">Names of referenced shared frameworks.</param>
 /// <param name="Types">Every type in the module's assembly, including nested types.</param>
@@ -17,7 +17,7 @@ public sealed record Module(
     string Name,
     IReadOnlyList<string> DeclaredRoles,
     string Sdk,
-    IReadOnlyList<string> ProjectReferences,
+    IReadOnlyList<ProjectReference> ProjectReferences,
     IReadOnlyList<string> PackageReferences,
     IReadOnlyList<string> FrameworkReferences,
     IReadOnlyList<TypeDefinition> Types,

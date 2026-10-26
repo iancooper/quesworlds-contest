@@ -18,7 +18,7 @@ public sealed class SolutionBuilder
         string name,
         ModuleRole? role = null,
         string sdk = "Microsoft.NET.Sdk",
-        IEnumerable<string>? projectReferences = null,
+        IEnumerable<string>? projectReferences = null, // Include paths, or bare names
         IEnumerable<string>? packageReferences = null,
         IEnumerable<string>? frameworkReferences = null,
         IEnumerable<TypeDefinition>? types = null,
@@ -29,7 +29,7 @@ public sealed class SolutionBuilder
             name,
             declaredRoles?.ToList() ?? (role is null ? [] : [role.Value.ToString()]),
             sdk,
-            (projectReferences ?? []).ToList(),
+            (projectReferences ?? []).Select(ProjectReference.FromInclude).ToList(),
             (packageReferences ?? []).ToList(),
             (frameworkReferences ?? []).ToList(),
             (types ?? []).ToList(),
