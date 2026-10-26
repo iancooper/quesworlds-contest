@@ -67,7 +67,7 @@ The project-file rules (R1, R3, R6, R8) pass on today's code, so their real-solu
     - Loaded once per run via a `Lazy<Solution>`. `ModuleDefinition`s disposed at the end of the run (ADR-0011 *Risks*).
     - A `SolutionBuilder` test data builder for fixture models (ADR-0011 D8), introduced here with the model it builds
 
-- [ ] **2.2 TEST + IMPLEMENT: R1, every production module declares exactly one role**
+- [x] **2.2 TEST + IMPLEMENT: R1, every production module declares exactly one role**
   - **USE COMMAND**: `/tdd:test-first when a module has no single valid role should report it by name`
   - Test location: `tests/QuestWorlds.Architecture.Tests/Rules`
   - Test files:
