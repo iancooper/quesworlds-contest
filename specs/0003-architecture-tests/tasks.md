@@ -51,7 +51,7 @@ The project-file rules (R1, R3, R6, R8) pass on today's code, so their real-solu
 
 ## Phase 2: Model and project-file rules (behaviour, all green on today's code)
 
-- [ ] **2.1 TEST + IMPLEMENT: the solution model finds every production module, with its role and references**
+- [x] **2.1 TEST + IMPLEMENT: the solution model finds every production module, with its role and references**
   - **USE COMMAND**: `/tdd:test-first when loading the solution should find every production module with its role and references`
   - Test location: `tests/QuestWorlds.Architecture.Tests/Model`
   - Test file: `When_loading_the_solution_should_find_every_production_module_with_its_role_and_references.cs`
