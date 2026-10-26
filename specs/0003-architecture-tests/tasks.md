@@ -38,7 +38,7 @@ The project-file rules (R1, R3, R6, R8) pass on today's code, so their real-solu
   - **Validated by**: the solution builds, and `dotnet test` runs the new project with zero tests
   - **Commit**: structural only
 
-- [ ] **1.2 Declare each production module's role** *(structural)*
+- [x] **1.2 Declare each production module's role** *(structural)*
   - Add `<QuestWorldsModuleRole>` to each `src/*.csproj` (ADR-0011 D1):
     - `App`: Framing, Resolution, Outcome, Session
     - `DrivingAdapter`: Web
