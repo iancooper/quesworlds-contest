@@ -98,7 +98,7 @@ The project-file rules (R1, R3, R6, R8) pass on today's code, so their real-solu
   - Implementation should:
     - Recognise test projects by location (`tests/`) or name suffix (`.Tests`, `.ContractTests`)
 
-- [ ] **2.4 TEST + IMPLEMENT: R3, the app depends only on the app**
+- [x] **2.4 TEST + IMPLEMENT: R3, the app depends only on the app**
   - **USE COMMAND**: `/tdd:test-first when an app module references anything but app modules and allowed packages should report each reference`
   - Test location: `tests/QuestWorlds.Architecture.Tests/Rules`
   - Test files:
