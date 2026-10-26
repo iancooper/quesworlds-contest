@@ -84,7 +84,7 @@ The project-file rules (R1, R3, R6, R8) pass on today's code, so their real-solu
     - Sort violations so the output is deterministic
     - Add a shared assertion that fails with every violation's message, not just a count. It is reused by every later rule.
 
-- [ ] **2.3 TEST + IMPLEMENT: R8, nothing references a test project**
+- [x] **2.3 TEST + IMPLEMENT: R8, nothing references a test project**
   - **USE COMMAND**: `/tdd:test-first when a production module references a test project should report the reference`
   - Test location: `tests/QuestWorlds.Architecture.Tests/Rules`
   - Test files:
