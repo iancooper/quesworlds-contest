@@ -10,15 +10,17 @@
 
 ## TDD Style
 
-**MANDATORY Tool**: ALWAYS use the `/test-first <behavior>` command (see [.claude/commands/tdd/test-first.md](../../.claude/commands/tdd/test-first.md)) when writing new tests.
+**MANDATORY Tool**: ALWAYS use the `/tdd:test-first <behavior>` command (older skills call it `/tdd:test-first`, which is the wrong name) (see [.claude/commands/tdd/test-first.md](../.claude/commands/tdd/test-first.md)) when writing new tests.
 
 - **DO NOT write test files manually** (using Write tool) and proceed to implementation
 - **DO NOT run tests without approval**
 - **STOP after writing the test and ASK FOR APPROVAL**
 - The user will review the test in their IDE, not in CLI output
-- This is NOT optional - the approval gate is MANDATORY when working with Claude Code
+- The approval gate is **armed by default**. Assume it is armed unless a spec command has explicitly
+  told you the spec is in the `review-after` gear
 
-This ensures the mandatory approval step is never skipped and tests are reviewed before implementation.
+This ensures the approval step is never skipped by accident and tests are reviewed before
+implementation.
 
 - We write developer tests
   - Failure of a test case implicates the most recent edit.
@@ -29,13 +31,76 @@ This ensures the mandatory approval step is never skipped and tests are reviewed
   - **APPROVAL**: Get approval for the test before implementing
   - Green: Make the test pass, commit any sins necessary to move fast
   - Refactor: Improve the design of the code.
-- **Approval Workflow** (⛔ MANDATORY - NOT OPTIONAL):
-  - When working on a feature, ALWAYS use `/test-first <behavior>` - do not write tests manually
+- **Approval Workflow** (⛔ ARMED BY DEFAULT):
+  - When working on a feature, ALWAYS use `/tdd:test-first <behavior>` - do not write tests manually
   - The skill will write the test and ASK FOR APPROVAL before proceeding
   - The user will review the test in their IDE
   - DO NOT run tests or start implementation without explicit user approval
   - After approval, implement the minimum code to make the test pass
-  - The approval step is MANDATORY when working with Claude Code - you cannot bypass it
+  - You cannot bypass the gate on your own initiative. It is disarmed only by a deliberate,
+    recorded, scoped gear shift the user makes with `/spec:gear` — never by assumption, never by a
+    prose instruction in a scratch file, and never because the tasks look repetitive
+
+### When a new test passes on first run — characterisation
+
+Sometimes the test you write for a behaviour passes before you have written any code, because
+earlier work already delivers it. This is common when a spec takes one task per acceptance
+criterion. A green test has not yet shown that it can fail, so it has not yet shown that it guards
+anything. **Do not weaken, rewrite or delete it to get a failure, and do not treat the task as
+"already complete".**
+
+Instead, observe RED through a **named mutation**:
+
+1. Apply a temporary change to **production code, never to the test**. It should be the realistic
+   defect the test exists to catch, for example exact equality where the code uses assignability.
+2. Run the test. It must fail **on the assertion it is about**. A compile error, or an unrelated
+   exception thrown before the assertion is reached, does not count; pick a better mutation.
+3. **Revert the mutation** and confirm green. `git status` must show no production file still
+   modified.
+4. Run the **full test suite** for the affected project(s), as for any other test.
+5. Commit the test alone, as `test:`, noting the mutation in the message. The mutation is never
+   committed.
+
+In a spec, such tasks are labelled `CHARACTERISE` in `tasks.md` and name their mutation. If you meet
+an unexpected green with no named mutation, stop and ask. Choosing the mutation is part of
+reviewing the test, so do not improvise it.
+
+The same move applies to a guard test that is RED on arrival only because the code under test does
+not exist yet (a compile error). Once it is GREEN, apply the mutation that reintroduces the defect
+the test guards against, and confirm it fails for that reason.
+
+### The review gear
+
+Whether the approval pause fires is a **gear**,
+selected for the certainty you have and the blast radius you face — high value early in a spec, low
+value on a run of near-identical tasks whose shape has already been reviewed repeatedly.
+
+| Gear | Gate | Meaning |
+|------|------|---------|
+| `review-before` | ✅ armed | Each test reviewed in the IDE before implementation. **The default.** |
+| `review-after` | ➖ not armed | RED still proved first; reviewed as a batch afterwards. |
+
+- The gear lives in `specs/{spec}/.current-gear` — untracked working state, scoped to one spec and
+  optionally to one section of `tasks.md`, carrying the reason for the shift. Shift it with
+  `/spec:gear`, in either direction, at any time.
+- `/spec:implement` honours it; `/spec:ralph-implement` is always `review-after`. A **standalone
+  `/tdd:test-first` is always gated** — it does not read the gear file.
+- Absent, unparseable, unknown value, or a task outside the gear's scope all resolve to
+  `review-before`. Fail safe, never fail open.
+
+**What `review-after` does NOT remove.** Only the human pause. All of these hold in both gears:
+
+- **RED first** — the test is written and observed to fail *for the right reason* before any
+  production code exists, or, for a characterisation test, under its named mutation (see above).
+  Ungated is not test-after.
+- **The full regression suite**, not just the new test's own `--filter`.
+- **The two-commit shape** — a `feat:`/`test:` commit for the behaviour, then a separate `docs:`
+  commit ticking the task off in `tasks.md`.
+- **Every convention in this document** — naming, one test per file, tests use an assembly's exports only (never `InternalsVisibleTo`), no mocks
+  for isolation, a test double only for *another module*, and real in-memory modules (e.g.
+  `InMemorySessionStore`) for I/O.
+
+A run in `review-after` that drops any of these is defective — it is not "a different gear".
 - Where possible, avoid writing tests after.
   - This will not give you scope control - only writing the code required by tests.
     - You should only write the code necessary for a test to pass; do not write speculative code.
