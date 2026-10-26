@@ -118,7 +118,7 @@ The project-file rules (R1, R3, R6, R8) pass on today's code, so their real-solu
   - Implementation should:
     - Keep the allow-list as data, in one place, beside the rule. Changing it is an edit to the architecture tests, which shows in review (ADR-0011 *Negative*).
 
-- [ ] **2.5 TEST + IMPLEMENT: R6, driven adapters depend only on the app**
+- [x] **2.5 TEST + IMPLEMENT: R6, driven adapters depend only on the app**
   - **USE COMMAND**: `/tdd:test-first when a driven adapter references another adapter should report the reference`
   - Test location: `tests/QuestWorlds.Architecture.Tests/Rules`
   - Test files:
