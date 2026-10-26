@@ -4,7 +4,7 @@ Date: 2026-10-25
 
 ## Status
 
-Proposed
+Accepted
 
 ## Context
 
@@ -47,7 +47,7 @@ There is also a dice port, but in the wrong place. `IDiceRoller` is declared in 
   - `Outcome` and `Framing` would be given a responsibility unrelated to what they are.
 - **A port belongs to the module that owns the concept it serves** (ADR-0007, ADR-0010). `DiceRolls` is declared in `Resolution`, so the dice port belongs there too.
 - **What players see must not change** (FR10). Error texts reach the browser verbatim through `Clients.Caller.Error(ex.Message)`, so the messages are part of the behaviour.
-- **Ports speak the domain, adapters translate.** Parsing `"15W"` from a SignalR string argument is the adapter's job. Deciding whether a contest can be resolved is not.
+- **Ports speak the domain, adapters translate.** Parsing `"15M"` from a SignalR string argument is the adapter's job. Deciding whether a contest can be resolved is not.
 - **The state machine should be known in one place** (*do not duplicate knowledge*). Today the hub both makes each transition and hard-codes the state it broadcasts.
 
 ## Decision
