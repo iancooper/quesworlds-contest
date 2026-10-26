@@ -31,7 +31,7 @@ The project-file rules (R1, R3, R6, R8) pass on today's code, so their real-solu
 
 ## Phase 1: Scaffold (structural)
 
-- [ ] **1.1 Add the architecture test project** *(structural)*
+- [x] **1.1 Add the architecture test project** *(structural)*
   - Create `tests/QuestWorlds.Architecture.Tests`: `net9.0`, xUnit 2.9.2 matching the other test projects, and `Mono.Cecil` 0.11.x pinned (ADR-0011 *Technology Choices*)
   - Add a `ProjectReference` to **every** `src/` project, so each assembly is copied to the test's output (ADR-0011 D2)
   - Add it to `QuestWorlds.slnx`
