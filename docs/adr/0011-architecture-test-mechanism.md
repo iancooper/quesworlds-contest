@@ -110,6 +110,8 @@ Eight rules. Each is one test class whose name states the rule, and each reports
 
 **R7's `IServiceCollection` clause is how "at most one composition root" (AC6) becomes checkable.** Registering services anywhere other than the named composition root fails. A second composition root therefore cannot exist without either breaking R7 or editing its list.
 
+**Registration (AC9) is checked at startup, not by these rules.** R5 checks that every driven port *has* an implementation in a Driven adapter. It cannot check that the composition root *registers* one, because registration happens at runtime. That job falls to `ValidateOnBuild`, which `Web` already enables (ADR-0008 D3). Every driven port is a constructor dependency of a registered app service: the stores of the coordinators, the dice roller and random source of theirs. So a driven port that is never registered stops the host at startup, with an error naming the port. `Web.Tests`' resolve-all-interfaces test exercises this on every run. ADR-0012 and ADR-0013 each add their new ports to it.
+
 ### D6. The banned list behind R2
 
 The list is data in one file, `BannedApis.cs`, grouped by the FR2 categories. Each entry is a type, a namespace prefix or a single member, and it carries its category so the failure message can name it.
@@ -226,6 +228,7 @@ There is no `IAmAnArchitectureRule` interface. Each test calls its own rule dire
 - **The composition root and the package allow-list are named in the test.** Adding a second driving adapter, or allowing a new package into the app, means editing the architecture tests. That is intended, since the change shows in review, but it is friction.
 - **The banned list is a list.** An I/O API not on it is not caught. The categories bound the list, but they do not complete it.
 - Every new production project must also be referenced from `QuestWorlds.Architecture.Tests`. R1 says so when it isn't.
+- **The rules enforce the hexagon, not the use-case boundary.** Interfaces such as `IContestResolver` and `IOutcomeInterpreter` are driving ports under D4, because App types implement them. R7 therefore lets a driving adapter call them directly. Someone could move the roll → resolve → interpret sequence back into `ContestHub` without breaking a rule, as long as frames and dice still went through `IAmAContestCoordinator`. The rules guarantee that the app does no I/O and that the app alone drives every driven port. They do not guarantee that every use case goes through its coordinator; that remains a review concern. Tightening it would mean classifying interfaces by *who calls them* rather than *who implements them*, which is fragile and does not fit on a slide.
 
 ### Risks and Mitigations
 

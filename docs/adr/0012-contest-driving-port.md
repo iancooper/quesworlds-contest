@@ -242,7 +242,7 @@ Structural changes come before behavioural ones, per *Tidy First*:
 
 1. **Structural.** Move the dice port: add `Resolution.IAmADiceRoller`, have `DiceRoller` implement it, and delete `IDiceRoller`. Update the hub and `Web.Tests` to the new name. No behaviour changes. R4 and R5 go green.
 2. **Behavioural, test-first.** Create `QuestWorlds.Contest` and grow `ContestCoordinator` one behaviour at a time. Its tests use the real `InMemorySessionStore` and real app modules, plus a fixed `IAmADiceRoller` test double. That is a double for *another module*, which `testing.md` permits.
-3. **Structural.** Point `ContestHub` at the coordinator and delete its direct dependencies. The `Web.Tests` SignalR tests must pass unchanged, which proves FR10. R7 goes green.
+3. **Structural.** Point `ContestHub` at the coordinator and delete its direct dependencies. Register `AddContestModule()` in `Program`. Add `IAmAContestCoordinator` to `Web.Tests`' resolve-all-interfaces test, so a missing registration fails a test as well as the startup check (ADR-0011, *Registration*). The `Web.Tests` SignalR tests must pass unchanged, which proves FR10. R7 goes green.
 4. **Behavioural.** Delete `Resolve(frame)` (V1). R2 goes green for `Resolution`.
 5. Update the README's module table with `Contest` and its role.
 
