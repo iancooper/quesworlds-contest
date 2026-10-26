@@ -45,17 +45,9 @@ public static class AppDependenciesRule
             yield return $"{module.Name} references package {package}, which is not on the allow-list";
         }
 
-        foreach (var reference in module.ProjectReferences.Where(reference => !reference.IsTestProject))
+        foreach (var problem in ProjectReferenceProblems.Find(solution, module))
         {
-            var target = solution.Modules.SingleOrDefault(candidate => candidate.Name == reference.Name);
-            if (target is null)
-            {
-                yield return $"{module.Name} references {reference.Name}, which is not a production module";
-            }
-            else if (target.Role is { } role && role != ModuleRole.App)
-            {
-                yield return $"{module.Name} references {reference.Name}, a {role} module";
-            }
+            yield return problem;
         }
     }
 }
