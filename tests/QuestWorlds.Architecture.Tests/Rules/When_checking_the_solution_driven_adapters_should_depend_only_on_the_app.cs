@@ -14,6 +14,6 @@ public class When_checking_the_solution_driven_adapters_should_depend_only_on_th
         var violations = DrivenAdapterDependenciesRule.Check(solution);
 
         // Assert
-        ArchitectureAssert.NoViolations(violations);
+        ArchitectureAssert.NoViolations(DrivenAdapterDependenciesRule.Rule, violations);
     }
 }

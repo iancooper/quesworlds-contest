@@ -14,6 +14,6 @@ public class When_checking_the_solution_no_production_module_should_reference_a_
         var violations = TestProjectReferenceRule.Check(solution);
 
         // Assert
-        ArchitectureAssert.NoViolations(violations);
+        ArchitectureAssert.NoViolations(TestProjectReferenceRule.Rule, violations);
     }
 }

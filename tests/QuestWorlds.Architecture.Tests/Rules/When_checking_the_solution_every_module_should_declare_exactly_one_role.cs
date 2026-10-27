@@ -14,6 +14,6 @@ public class When_checking_the_solution_every_module_should_declare_exactly_one_
         var violations = ModuleRoleRule.Check(solution);
 
         // Assert
-        ArchitectureAssert.NoViolations(violations);
+        ArchitectureAssert.NoViolations(ModuleRoleRule.Rule, violations);
     }
 }

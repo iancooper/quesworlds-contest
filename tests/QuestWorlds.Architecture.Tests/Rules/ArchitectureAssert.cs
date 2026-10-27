@@ -6,11 +6,11 @@ namespace QuestWorlds.Architecture.Tests.Rules;
 public static class ArchitectureAssert
 {
     /// <summary>Fails, listing each violation with the rule's remedy, unless there are none.</summary>
-    public static void NoViolations(IReadOnlyCollection<Violation> violations)
+    public static void NoViolations(ArchitectureRule rule, IReadOnlyCollection<Violation> violations)
     {
         if (violations.Count > 0)
         {
-            throw new XunitException(Environment.NewLine + Violation.Describe(violations));
+            throw new XunitException(Environment.NewLine + rule.Describe(violations));
         }
     }
 }

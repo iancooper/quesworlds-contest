@@ -166,7 +166,7 @@ public class When_an_app_module_references_anything_but_app_modules_and_allowed_
             .Build();
 
         // Act
-        var message = Violation.Describe(AppDependenciesRule.Check(solution));
+        var message = AppDependenciesRule.Rule.Describe(AppDependenciesRule.Check(solution));
 
         // Assert
         Assert.StartsWith(HEADER, message);

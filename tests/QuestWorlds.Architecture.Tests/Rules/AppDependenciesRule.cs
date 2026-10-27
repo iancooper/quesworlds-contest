@@ -5,8 +5,6 @@ namespace QuestWorlds.Architecture.Tests.Rules;
 /// <summary>R3: the app depends only on the app (ADR-0011 D5, FR3).</summary>
 public static class AppDependenciesRule
 {
-    private const string RULE = "R3 The app depends only on the app";
-    private const string REMEDY = "→ Remove the reference: the app may reference only other App modules, allow-listed packages, and no shared framework.";
     private const string PLAIN_SDK = "Microsoft.NET.Sdk";
 
     /// <summary>
@@ -15,18 +13,21 @@ public static class AppDependenciesRule
     /// </summary>
     private static readonly string[] ALLOWED_PACKAGES = ["Microsoft.Extensions.DependencyInjection.Abstractions"];
 
+    /// <summary>The rule's identity and remedy.</summary>
+    public static ArchitectureRule Rule { get; } = new(
+        "R3",
+        "The app depends only on the app",
+        "→ Remove the reference: the app may reference only other App modules, allow-listed packages, and no shared framework.");
+
     /// <summary>
     /// Finds every App-module reference to a non-App project, a package off the allow-list or a shared framework,
     /// and every App module with an SDK other than the plain one. A reference to a module with no valid role is left to R1,
     /// and one to a test project to R8.
     /// </summary>
     public static IReadOnlyList<Violation> Check(Solution solution) =>
-        solution.Modules
+        Rule.Violations(solution.Modules
             .Where(module => module.Role == ModuleRole.App)
-            .SelectMany(module => Problems(solution, module))
-            .Select(problem => new Violation(RULE, problem, REMEDY))
-            .Order(Violation.Comparer)
-            .ToList();
+            .SelectMany(module => Problems(solution, module)));
 
     private static IEnumerable<string> Problems(Solution solution, Module module)
     {

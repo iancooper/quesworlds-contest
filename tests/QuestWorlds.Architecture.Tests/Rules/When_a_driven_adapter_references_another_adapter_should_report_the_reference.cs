@@ -121,7 +121,7 @@ public class When_a_driven_adapter_references_another_adapter_should_report_the_
             .Build();
 
         // Act
-        var message = Violation.Describe(DrivenAdapterDependenciesRule.Check(solution));
+        var message = DrivenAdapterDependenciesRule.Rule.Describe(DrivenAdapterDependenciesRule.Check(solution));
 
         // Assert
         Assert.StartsWith(HEADER, message);

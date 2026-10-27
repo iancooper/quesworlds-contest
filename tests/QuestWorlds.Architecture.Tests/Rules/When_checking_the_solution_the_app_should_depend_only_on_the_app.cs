@@ -14,6 +14,6 @@ public class When_checking_the_solution_the_app_should_depend_only_on_the_app
         var violations = AppDependenciesRule.Check(solution);
 
         // Assert
-        ArchitectureAssert.NoViolations(violations);
+        ArchitectureAssert.NoViolations(AppDependenciesRule.Rule, violations);
     }
 }

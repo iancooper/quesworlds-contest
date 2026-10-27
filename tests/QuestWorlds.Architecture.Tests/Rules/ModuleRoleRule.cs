@@ -5,17 +5,17 @@ namespace QuestWorlds.Architecture.Tests.Rules;
 /// <summary>R1: every production module declares exactly one role, and its assembly is analysed (ADR-0011 D1, D2).</summary>
 public static class ModuleRoleRule
 {
-    private const string RULE = "R1 Every production module declares exactly one role";
-    private const string REMEDY = "→ Add one <QuestWorldsModuleRole> to the project file: App, DrivingAdapter or DrivenAdapter.";
     private const string ARCHITECTURE_TESTS = "QuestWorlds.Architecture.Tests";
+
+    /// <summary>The rule's identity and remedy.</summary>
+    public static ArchitectureRule Rule { get; } = new(
+        "R1",
+        "Every production module declares exactly one role",
+        "→ Add one <QuestWorldsModuleRole> to the project file: App, DrivingAdapter or DrivenAdapter.");
 
     /// <summary>Finds every module whose role is missing, repeated or unknown, or whose assembly was not found.</summary>
     public static IReadOnlyList<Violation> Check(Solution solution) =>
-        solution.Modules
-            .SelectMany(Problems)
-            .Select(problem => new Violation(RULE, problem, REMEDY))
-            .Order(Violation.Comparer)
-            .ToList();
+        Rule.Violations(solution.Modules.SelectMany(Problems));
 
     private static IEnumerable<string> Problems(Module module)
     {

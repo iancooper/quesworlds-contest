@@ -79,7 +79,7 @@ public class When_a_module_has_no_single_valid_role_should_report_it_by_name
         var solution = new SolutionBuilder().WithModule("QuestWorlds.Roleless").Build();
 
         // Act
-        var message = Violation.Describe(ModuleRoleRule.Check(solution));
+        var message = ModuleRoleRule.Rule.Describe(ModuleRoleRule.Check(solution));
 
         // Assert
         Assert.StartsWith(HEADER, message);

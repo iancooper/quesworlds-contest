@@ -73,7 +73,7 @@ public class When_a_production_module_references_a_test_project_should_report_th
             .Build();
 
         // Act
-        var message = Violation.Describe(TestProjectReferenceRule.Check(solution));
+        var message = TestProjectReferenceRule.Rule.Describe(TestProjectReferenceRule.Check(solution));
 
         // Assert
         Assert.StartsWith(HEADER, message);
