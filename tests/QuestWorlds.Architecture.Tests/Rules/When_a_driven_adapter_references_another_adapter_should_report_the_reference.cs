@@ -64,7 +64,7 @@ public class When_a_driven_adapter_references_another_adapter_should_report_the_
         // Arrange
         var solution = new SolutionBuilder()
             .WithModule("QuestWorlds.Sqlite", ModuleRole.DrivenAdapter, projectReferences: ["../QuestWorlds.Odd/QuestWorlds.Odd.csproj"])
-            .WithModule("QuestWorlds.Odd")
+            .WithMisdeclaredModule("QuestWorlds.Odd")
             .Build();
 
         // Act

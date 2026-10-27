@@ -112,7 +112,7 @@ public class When_an_app_module_references_anything_but_app_modules_and_allowed_
         // Arrange
         var solution = new SolutionBuilder()
             .WithModule("QuestWorlds.Core", ModuleRole.App, projectReferences: ["../QuestWorlds.Odd/QuestWorlds.Odd.csproj"])
-            .WithModule("QuestWorlds.Odd")
+            .WithMisdeclaredModule("QuestWorlds.Odd")
             .Build();
 
         // Act

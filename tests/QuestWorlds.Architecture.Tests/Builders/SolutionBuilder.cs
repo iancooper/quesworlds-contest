@@ -8,35 +8,43 @@ namespace QuestWorlds.Architecture.Tests.Builders;
 /// </summary>
 public sealed class SolutionBuilder
 {
+    private const string PLAIN_SDK = "Microsoft.NET.Sdk";
+
     private readonly List<Module> _modules = [];
 
-    /// <summary>
-    /// Adds a module; anything not stated is empty, with the plain SDK and its assembly found.
-    /// <paramref name="role"/> declares one valid role; <paramref name="declaredRoles"/> states raw values instead.
-    /// </summary>
+    /// <summary>Adds a module that declares one valid role; anything not stated is empty, with the plain SDK and its assembly found.</summary>
     public SolutionBuilder WithModule(
         string name,
-        ModuleRole? role = null,
-        string sdk = "Microsoft.NET.Sdk",
+        ModuleRole role,
+        string sdk = PLAIN_SDK,
         IEnumerable<string>? projectReferences = null, // Include paths, or bare names
         IEnumerable<string>? packageReferences = null,
         IEnumerable<string>? frameworkReferences = null,
         IEnumerable<TypeDefinition>? types = null,
-        IEnumerable<string>? declaredRoles = null,
-        bool assemblyFound = true)
-    {
-        _modules.Add(new Module(
+        bool assemblyFound = true) =>
+        Add(new Module(
             name,
-            new RoleDeclaration(declaredRoles?.ToList() ?? (role is null ? [] : [role.Value.ToString()])),
+            new RoleDeclaration([role.ToString()]),
             sdk,
             (projectReferences ?? []).Select(ProjectReference.FromInclude).ToList(),
             (packageReferences ?? []).ToList(),
             (frameworkReferences ?? []).ToList(),
             (types ?? []).ToList(),
             assemblyFound));
-        return this;
-    }
+
+    /// <summary>
+    /// Adds a module whose role declaration is broken: no value, several, or one that is not a role.
+    /// <paramref name="declaredRoles"/> are written as they would appear in the project file; anything else is empty.
+    /// </summary>
+    public SolutionBuilder WithMisdeclaredModule(string name, params string[] declaredRoles) =>
+        Add(new Module(name, new RoleDeclaration(declaredRoles), PLAIN_SDK, [], [], [], [], AssemblyFound: true));
 
     /// <summary>Builds the model.</summary>
     public Solution Build() => new(_modules);
+
+    private SolutionBuilder Add(Module module)
+    {
+        _modules.Add(module);
+        return this;
+    }
 }

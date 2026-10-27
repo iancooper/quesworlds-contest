@@ -12,7 +12,7 @@ public class When_a_module_has_no_single_valid_role_should_report_it_by_name
     public void Should_report_a_module_with_no_role()
     {
         // Arrange
-        var solution = new SolutionBuilder().WithModule("QuestWorlds.Roleless").Build();
+        var solution = new SolutionBuilder().WithMisdeclaredModule("QuestWorlds.Roleless").Build();
 
         // Act
         var violations = ModuleRoleRule.Check(solution);
@@ -27,7 +27,7 @@ public class When_a_module_has_no_single_valid_role_should_report_it_by_name
     {
         // Arrange
         var solution = new SolutionBuilder()
-            .WithModule("QuestWorlds.Twofaced", declaredRoles: ["App", "DrivenAdapter"])
+            .WithMisdeclaredModule("QuestWorlds.Twofaced", "App", "DrivenAdapter")
             .Build();
 
         // Act
@@ -43,7 +43,7 @@ public class When_a_module_has_no_single_valid_role_should_report_it_by_name
     {
         // Arrange
         var solution = new SolutionBuilder()
-            .WithModule("QuestWorlds.Strange", declaredRoles: ["Adapter"])
+            .WithMisdeclaredModule("QuestWorlds.Strange", "Adapter")
             .Build();
 
         // Act
@@ -76,7 +76,7 @@ public class When_a_module_has_no_single_valid_role_should_report_it_by_name
     public void Should_start_the_message_with_the_rule_and_end_with_its_remedy()
     {
         // Arrange
-        var solution = new SolutionBuilder().WithModule("QuestWorlds.Roleless").Build();
+        var solution = new SolutionBuilder().WithMisdeclaredModule("QuestWorlds.Roleless").Build();
 
         // Act
         var message = ModuleRoleRule.Rule.Describe(ModuleRoleRule.Check(solution));
@@ -91,8 +91,8 @@ public class When_a_module_has_no_single_valid_role_should_report_it_by_name
     {
         // Arrange
         var solution = new SolutionBuilder()
-            .WithModule("QuestWorlds.Zulu")
-            .WithModule("QuestWorlds.Alpha")
+            .WithMisdeclaredModule("QuestWorlds.Zulu")
+            .WithMisdeclaredModule("QuestWorlds.Alpha")
             .Build();
 
         // Act
