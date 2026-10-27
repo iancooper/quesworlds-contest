@@ -13,7 +13,7 @@ internal static class ProjectReferenceProblems
     {
         foreach (var reference in module.ProjectReferences.Where(reference => !reference.IsTestProject))
         {
-            var target = solution.Modules.SingleOrDefault(candidate => candidate.Name == reference.Name);
+            var target = solution.Find(reference.Name);
             if (target is null)
             {
                 yield return $"{module.Name} references {reference.Name}, which is not a production module";

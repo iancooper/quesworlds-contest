@@ -18,6 +18,9 @@ public sealed class Solution : IDisposable
     /// <summary>Finds a module by name.</summary>
     public Module Module(string name) => Modules.Single(m => m.Name == name);
 
+    /// <summary>Finds a module by name, or null when no production module has that name.</summary>
+    public Module? Find(string name) => Modules.SingleOrDefault(m => m.Name == name);
+
     /// <inheritdoc />
     public void Dispose()
     {
