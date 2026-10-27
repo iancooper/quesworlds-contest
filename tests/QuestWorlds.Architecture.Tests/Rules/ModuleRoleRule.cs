@@ -24,17 +24,9 @@ public static class ModuleRoleRule
             yield return $"{module.Name} has no assembly in the test output; add a ProjectReference to {ARCHITECTURE_TESTS}";
         }
 
-        switch (module.DeclaredRoles)
+        if (module.RoleDeclaration.Problem is { } problem)
         {
-            case []:
-                yield return $"{module.Name} declares no <QuestWorldsModuleRole>";
-                break;
-            case [var only] when module.Role is null:
-                yield return $"{module.Name} declares unknown role '{only}'";
-                break;
-            case [_, _, ..]:
-                yield return $"{module.Name} declares {module.DeclaredRoles.Count} roles ({string.Join(", ", module.DeclaredRoles)})";
-                break;
+            yield return $"{module.Name} {problem}";
         }
     }
 }

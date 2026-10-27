@@ -58,7 +58,7 @@ public static class SolutionLoader
 
         return new Module(
             name,
-            project.Descendants(ROLE_PROPERTY).Select(e => e.Value.Trim()).ToList(),
+            new RoleDeclaration(project.Descendants(ROLE_PROPERTY).Select(e => e.Value.Trim()).ToList()),
             project.Attribute("Sdk")?.Value ?? string.Empty,
             IncludesOf(project, "ProjectReference").Select(ProjectReference.FromInclude).ToList(),
             IncludesOf(project, "PackageReference"),

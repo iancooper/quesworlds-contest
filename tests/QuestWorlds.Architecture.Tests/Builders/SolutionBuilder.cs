@@ -27,7 +27,7 @@ public sealed class SolutionBuilder
     {
         _modules.Add(new Module(
             name,
-            declaredRoles?.ToList() ?? (role is null ? [] : [role.Value.ToString()]),
+            new RoleDeclaration(declaredRoles?.ToList() ?? (role is null ? [] : [role.Value.ToString()])),
             sdk,
             (projectReferences ?? []).Select(ProjectReference.FromInclude).ToList(),
             (packageReferences ?? []).ToList(),
