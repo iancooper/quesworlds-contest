@@ -17,8 +17,7 @@ public static class SolutionLoader
     /// <summary>The solution, loaded once per run and disposed when the process exits.</summary>
     public static Solution Current => _current.Value;
 
-    /// <summary>Loads the solution found by walking up from <paramref name="startDirectory"/>.</summary>
-    public static Solution Load(string startDirectory, string assemblyDirectory)
+    private static Solution Load(string startDirectory, string assemblyDirectory)
     {
         var root = FindRepositoryRoot(startDirectory);
         var assemblies = new List<IDisposable>();

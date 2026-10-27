@@ -21,7 +21,7 @@ public sealed record Module(
     IReadOnlyList<string> PackageReferences,
     IReadOnlyList<string> FrameworkReferences,
     IReadOnlyList<TypeDefinition> Types,
-    bool AssemblyFound = true)
+    bool AssemblyFound)
 {
     /// <summary>The module's role when it declares exactly one valid value; otherwise null.</summary>
     public ModuleRole? Role => RoleDeclaration.Role;
