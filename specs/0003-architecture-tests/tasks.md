@@ -215,7 +215,7 @@ Fixtures live under `QuestWorlds.Architecture.Tests.Fixtures.<Rule>` in the test
   - Implementation should:
     - Put the driving and driven classification on the model, in one place, for R5 and R7 to share (ADR-0011 D4)
 
-- [ ] **3.6 TEST + IMPLEMENT: R7, driving adapters reach the app only through driving ports**
+- [x] **3.6 TEST + IMPLEMENT: R7, driving adapters reach the app only through driving ports**
   - **USE COMMAND**: `/tdd:test-first when driving adapter code bypasses the app should report the type and what it used`
   - Test location: `tests/QuestWorlds.Architecture.Tests/Rules`
   - Test file: `When_driving_adapter_code_bypasses_the_app_should_report_the_type_and_what_it_used.cs`
