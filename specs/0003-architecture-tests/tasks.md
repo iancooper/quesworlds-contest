@@ -192,7 +192,7 @@ Fixtures live under `QuestWorlds.Architecture.Tests.Fixtures.<Rule>` in the test
     - a `record` (its generated `GetHashCode`)
   - **⛔ STOP HERE - WAIT FOR USER APPROVAL in IDE before implementing**
 
-- [ ] **3.4 TEST + IMPLEMENT: R4, driven adapters declare no ports**
+- [x] **3.4 TEST + IMPLEMENT: R4, driven adapters declare no ports**
   - **USE COMMAND**: `/tdd:test-first when a driven adapter declares a public interface should report the interface`
   - Test location: `tests/QuestWorlds.Architecture.Tests/Rules`
   - Test file: `When_a_driven_adapter_declares_a_public_interface_should_report_the_interface.cs`
