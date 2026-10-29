@@ -9,5 +9,8 @@ public static class FixtureTypes
         new(() => ModuleDefinition.ReadModule(typeof(FixtureTypes).Assembly.Location));
 
     /// <summary>Loads <typeparamref name="T"/>, a top-level fixture type, as Cecil sees it in the compiled assembly.</summary>
-    public static TypeDefinition Load<T>() => _module.Value.GetType(typeof(T).FullName!.Replace('+', '/'));
+    public static TypeDefinition Load<T>() => Load(typeof(T));
+
+    /// <summary>Loads <paramref name="fixture"/>, a top-level fixture type, as Cecil sees it in the compiled assembly.</summary>
+    public static TypeDefinition Load(Type fixture) => _module.Value.GetType(fixture.FullName!.Replace('+', '/'));
 }
