@@ -202,7 +202,7 @@ Fixtures live under `QuestWorlds.Architecture.Tests.Fixtures.<Rule>` in the test
     - A public interface in a **Driving** adapter (like `IContestHubClient`) produces no violation
   - **⛔ STOP HERE - WAIT FOR USER APPROVAL in IDE before implementing**
 
-- [ ] **3.5 TEST + IMPLEMENT: R5, driven adapters implement the app's driven ports, and every driven port has one**
+- [x] **3.5 TEST + IMPLEMENT: R5, driven adapters implement the app's driven ports, and every driven port has one**
   - **USE COMMAND**: `/tdd:test-first when a driven adapter implements no driven port or a driven port has no adapter should report it`
   - Test location: `tests/QuestWorlds.Architecture.Tests/Rules`
   - Test file: `When_a_driven_adapter_implements_no_driven_port_or_a_driven_port_has_no_adapter_should_report_it.cs`
