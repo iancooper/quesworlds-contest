@@ -160,7 +160,7 @@ Fixtures live under `QuestWorlds.Architecture.Tests.Fixtures.<Rule>` in the test
     - `TypeUses` walks nested and compiler-generated types, and every IL operand (`call`, `callvirt`, `newobj`, `ldfld`, `ldsfld`, `ldftn`, `ldtoken` and so on) (ADR-0011 D3)
     - It maps `<Name>d__N`, `<Name>b__N_M` and `<Name>g__Local|N_M` back to `Name`
 
-- [ ] **3.2 TEST + IMPLEMENT: R2 reports an app type that uses a banned API, naming its category**
+- [x] **3.2 TEST + IMPLEMENT: R2 reports an app type that uses a banned API, naming its category**
   - **USE COMMAND**: `/tdd:test-first when an app type uses a banned api should report the member and its category`
   - Test location: `tests/QuestWorlds.Architecture.Tests/Rules`
   - Test file: `When_an_app_type_uses_a_banned_api_should_report_the_member_and_its_category.cs`
