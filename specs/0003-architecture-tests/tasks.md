@@ -136,7 +136,7 @@ The project-file rules (R1, R3, R6, R8) pass on today's code, so their real-solu
 
 Fixtures live under `QuestWorlds.Architecture.Tests.Fixtures.<Rule>` in the test assembly. Real-solution tests for R2, R4, R5 and R7 are **not** written in this phase. They ride with their fixes in Phases 4–5.
 
-- [ ] **3.1 TEST + IMPLEMENT: a type's uses are found in signatures and IL, and named for the member the author wrote**
+- [x] **3.1 TEST + IMPLEMENT: a type's uses are found in signatures and IL, and named for the member the author wrote**
   - **USE COMMAND**: `/tdd:test-first when scanning a type should report each use against the member that made it`
   - Test location: `tests/QuestWorlds.Architecture.Tests/Model`
   - Test file: `When_scanning_a_type_should_report_each_use_against_the_member_that_made_it.cs`
