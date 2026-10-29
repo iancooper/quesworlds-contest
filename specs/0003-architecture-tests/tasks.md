@@ -180,7 +180,7 @@ Fixtures live under `QuestWorlds.Architecture.Tests.Fixtures.<Rule>` in the test
   - Implementation should:
     - Put `BannedApis` in one file, entries grouped by category: type, namespace prefix, or single member (ADR-0011 D6)
 
-- [ ] **3.3 TEST + IMPLEMENT: R2 allows in-memory and value uses of the same types it bans members of**
+- [x] **3.3 TEST + IMPLEMENT: R2 allows in-memory and value uses of the same types it bans members of**
   - **USE COMMAND**: `/tdd:test-first when an app type uses only allowed apis should report nothing`
   - Test location: `tests/QuestWorlds.Architecture.Tests/Rules`
   - Test file: `When_an_app_type_uses_only_allowed_apis_should_report_nothing.cs`
