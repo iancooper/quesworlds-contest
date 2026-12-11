@@ -1,5 +1,5 @@
 using Microsoft.AspNetCore.SignalR;
-using QuestWorlds.DiceRoller;
+
 using QuestWorlds.Framing;
 using QuestWorlds.Outcome;
 using QuestWorlds.Resolution;
@@ -14,7 +14,7 @@ namespace QuestWorlds.Web.Hubs;
 public class ContestHub : Hub<IContestHubClient>
 {
     private readonly ISessionCoordinator _sessionCoordinator;
-    private readonly IDiceRoller _diceRoller;
+    private readonly IAmADiceRoller _diceRoller;
     private readonly IContestResolver _contestResolver;
     private readonly IOutcomeInterpreter _outcomeInterpreter;
     private readonly IAmAContestFrameStore _frameStore;
@@ -29,7 +29,7 @@ public class ContestHub : Hub<IContestHubClient>
     /// <param name="frameStore">The frame store for persisting contest frames.</param>
     public ContestHub(
         ISessionCoordinator sessionCoordinator,
-        IDiceRoller diceRoller,
+        IAmADiceRoller diceRoller,
         IContestResolver contestResolver,
         IOutcomeInterpreter outcomeInterpreter,
         IAmAContestFrameStore frameStore)

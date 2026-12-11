@@ -1,11 +1,9 @@
-using QuestWorlds.Resolution;
-
-namespace QuestWorlds.DiceRoller;
+namespace QuestWorlds.Resolution;
 
 /// <summary>
-/// Generates random D20 dice rolls for contest resolution.
+/// Driven port that supplies the dice rolls for a contest.
 /// </summary>
-public interface IDiceRoller
+public interface IAmADiceRoller
 {
     /// <summary>
     /// Rolls two D20 dice - one for the player and one for the resistance.

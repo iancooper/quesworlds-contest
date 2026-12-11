@@ -2,7 +2,7 @@ using QuestWorlds.Resolution;
 
 namespace QuestWorlds.DiceRoller;
 
-internal class DiceRoller : IDiceRoller
+internal class DiceRoller : IAmADiceRoller
 {
     public DiceRolls Roll() =>
         new(

@@ -1,5 +1,7 @@
 using Microsoft.Extensions.DependencyInjection;
 
+using QuestWorlds.Resolution;
+
 namespace QuestWorlds.DiceRoller;
 
 /// <summary>
@@ -14,7 +16,7 @@ public static class ServiceCollectionExtensions
     /// <returns>The service collection for chaining.</returns>
     public static IServiceCollection AddDiceRollerModule(this IServiceCollection services)
     {
-        services.AddSingleton<IDiceRoller, DiceRoller>();
+        services.AddSingleton<IAmADiceRoller, DiceRoller>();
         return services;
     }
 }

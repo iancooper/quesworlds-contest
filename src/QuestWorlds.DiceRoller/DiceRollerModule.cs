@@ -1,3 +1,5 @@
+using QuestWorlds.Resolution;
+
 namespace QuestWorlds.DiceRoller;
 
 /// <summary>
@@ -8,5 +10,5 @@ public static class DiceRollerModule
     /// <summary>
     /// Creates a new dice roller instance.
     /// </summary>
-    public static IDiceRoller CreateRoller() => new DiceRoller();
+    public static IAmADiceRoller CreateRoller() => new DiceRoller();
 }

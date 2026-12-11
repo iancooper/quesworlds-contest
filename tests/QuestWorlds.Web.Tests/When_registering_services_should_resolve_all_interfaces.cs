@@ -26,7 +26,7 @@ public class When_registering_services_should_resolve_all_interfaces
     }
 
     [Fact]
-    public void Should_resolve_IDiceRoller()
+    public void Should_resolve_IAmADiceRoller()
     {
         // Arrange
         var services = new ServiceCollection();
@@ -34,7 +34,7 @@ public class When_registering_services_should_resolve_all_interfaces
 
         // Act
         var provider = services.BuildServiceProvider();
-        var roller = provider.GetService<IDiceRoller>();
+        var roller = provider.GetService<IAmADiceRoller>();
 
         // Assert
         Assert.NotNull(roller);
