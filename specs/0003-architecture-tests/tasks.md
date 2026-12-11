@@ -308,7 +308,7 @@ The coordinator's tests (4.3–4.8) share one arrangement. A real container is b
     - Resolving afterwards gives `PlayerSuccesses` = 1, where the same contest without the modifier gives 0
   - **⛔ STOP HERE - WAIT FOR USER APPROVAL in IDE before implementing**
 
-- [ ] **4.7 TEST + IMPLEMENT: a contest that cannot proceed is refused with today's exact message**
+- [x] **4.7 TEST + IMPLEMENT: a contest that cannot proceed is refused with today's exact message**
   - **USE COMMAND**: `/tdd:test-first when a contest cannot proceed should throw with the message players see today`
   - Test location: `tests/QuestWorlds.Contest.Tests`
   - Test file: `When_a_contest_cannot_proceed_should_throw_with_the_message_players_see_today.cs`
