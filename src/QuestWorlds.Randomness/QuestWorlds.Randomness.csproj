@@ -2,6 +2,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\QuestWorlds.Resolution\QuestWorlds.Resolution.csproj" />
+    <ProjectReference Include="..\QuestWorlds.Session\QuestWorlds.Session.csproj" />
   </ItemGroup>
 
   <ItemGroup>

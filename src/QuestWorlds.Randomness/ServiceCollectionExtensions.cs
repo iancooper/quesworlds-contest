@@ -1,6 +1,7 @@
 using Microsoft.Extensions.DependencyInjection;
 
 using QuestWorlds.Resolution;
+using QuestWorlds.Session;
 
 namespace QuestWorlds.Randomness;
 
@@ -17,6 +18,7 @@ public static class ServiceCollectionExtensions
     public static IServiceCollection AddRandomnessModule(this IServiceCollection services)
     {
         services.AddSingleton<IAmADiceRoller, DiceRoller>();
+        services.AddSingleton<IAmARandomSource, CryptographicRandomSource>();
         return services;
     }
 }
