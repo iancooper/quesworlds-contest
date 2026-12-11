@@ -27,8 +27,15 @@ internal sealed class ContestCoordinator : IAmAContestCoordinator
     }
 
     /// <inheritdoc />
-    public Task<SessionState> SubmitAbilityAsync(string sessionId, string abilityName, Rating rating, CancellationToken cancellationToken = default) =>
-        throw new NotImplementedException();
+    public async Task<SessionState> SubmitAbilityAsync(string sessionId, string abilityName, Rating rating, CancellationToken cancellationToken = default)
+    {
+        var frame = await _frameStore.GetFrameAsync(sessionId, cancellationToken)
+            ?? throw new InvalidOperationException("No contest has been framed");
+        frame.SetPlayerAbility(abilityName, rating);
+        await _frameStore.SaveFrameAsync(sessionId, frame, cancellationToken);
+        await _sessionCoordinator.TransitionSessionStateAsync(sessionId, SessionState.ResolvingContest, cancellationToken);
+        return SessionState.ResolvingContest;
+    }
 
     /// <inheritdoc />
     public Task ApplyModifierAsync(string sessionId, Modifier modifier, CancellationToken cancellationToken = default) =>
