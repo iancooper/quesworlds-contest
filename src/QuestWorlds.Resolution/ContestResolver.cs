@@ -20,14 +20,4 @@ public class ContestResolver : IContestResolver
         return new ResolutionResult(playerRoll: rolls.PlayerRoll, resistanceRoll: rolls.ResistanceRoll,
             playerSuccesses: playerSuccesses, resistanceSuccesses: resistanceSuccesses, winner: winner, degree: degree);
     }
-
-    /// <inheritdoc />
-    public ResolutionResult Resolve(ContestFrame frame)
-    {
-        var rolls = new DiceRolls(
-            PlayerRoll: Random.Shared.Next(1, 21),
-            ResistanceRoll: Random.Shared.Next(1, 21));
-
-        return Resolve(frame, rolls);
-    }
 }
