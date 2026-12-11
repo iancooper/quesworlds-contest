@@ -1,6 +1,6 @@
-using QuestWorlds.DiceRoller;
+using QuestWorlds.Randomness;
 
-namespace QuestWorlds.DiceRoller.Tests;
+namespace QuestWorlds.Randomness.Tests;
 
 public class When_rolling_dice_should_return_values_in_valid_range
 {
@@ -8,7 +8,7 @@ public class When_rolling_dice_should_return_values_in_valid_range
     public void Roll_returns_player_roll_between_1_and_20()
     {
         // Arrange
-        var roller = DiceRollerModule.CreateRoller();
+        var roller = RandomnessModule.CreateRoller();
 
         // Act & Assert
         for (int i = 0; i < 100; i++)
@@ -22,7 +22,7 @@ public class When_rolling_dice_should_return_values_in_valid_range
     public void Roll_returns_resistance_roll_between_1_and_20()
     {
         // Arrange
-        var roller = DiceRollerModule.CreateRoller();
+        var roller = RandomnessModule.CreateRoller();
 
         // Act & Assert
         for (int i = 0; i < 100; i++)
@@ -36,7 +36,7 @@ public class When_rolling_dice_should_return_values_in_valid_range
     public void Roll_returns_varying_values_over_multiple_calls()
     {
         // Arrange
-        var roller = DiceRollerModule.CreateRoller();
+        var roller = RandomnessModule.CreateRoller();
         var distinctPlayerRolls = new HashSet<int>();
         var distinctResistanceRolls = new HashSet<int>();
 

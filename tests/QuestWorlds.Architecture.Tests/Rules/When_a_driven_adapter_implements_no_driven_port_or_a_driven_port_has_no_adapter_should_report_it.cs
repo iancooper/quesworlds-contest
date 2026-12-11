@@ -40,7 +40,7 @@ public class When_a_driven_adapter_implements_no_driven_port_or_a_driven_port_ha
         // Arrange
         var solution = new SolutionBuilder()
             .WithModule("QuestWorlds.Resolution", ModuleRole.App, types: [FixtureTypes.Load<IAmADrivenPort>(), FixtureTypes.Load<IAmAnotherDrivenPort>()])
-            .WithModule("QuestWorlds.DiceRoller", ModuleRole.DrivenAdapter, types: [FixtureTypes.Load<AdapterImplementingBothDrivenPorts>()])
+            .WithModule("QuestWorlds.Randomness", ModuleRole.DrivenAdapter, types: [FixtureTypes.Load<AdapterImplementingBothDrivenPorts>()])
             .Build();
 
         // Act
@@ -56,7 +56,7 @@ public class When_a_driven_adapter_implements_no_driven_port_or_a_driven_port_ha
         // Arrange
         var solution = new SolutionBuilder()
             .WithModule("QuestWorlds.Resolution", ModuleRole.App, types: [FixtureTypes.Load<IAmADrivenPort>()])
-            .WithModule("QuestWorlds.DiceRoller", ModuleRole.DrivenAdapter, types: [FixtureTypes.Load<AdapterImplementingNothing>()])
+            .WithModule("QuestWorlds.Randomness", ModuleRole.DrivenAdapter, types: [FixtureTypes.Load<AdapterImplementingNothing>()])
             .WithModule("QuestWorlds.Dice", ModuleRole.DrivenAdapter, types: [FixtureTypes.Load<AdapterImplementingADrivenPort>()])
             .Build();
 
@@ -65,7 +65,7 @@ public class When_a_driven_adapter_implements_no_driven_port_or_a_driven_port_ha
 
         // Assert
         var violation = Assert.Single(violations);
-        Assert.Equal("QuestWorlds.DiceRoller implements no driven port", violation.ToString());
+        Assert.Equal("QuestWorlds.Randomness implements no driven port", violation.ToString());
     }
 
     [Fact]
@@ -77,7 +77,7 @@ public class When_a_driven_adapter_implements_no_driven_port_or_a_driven_port_ha
                 "QuestWorlds.Resolution",
                 ModuleRole.App,
                 types: [FixtureTypes.Load<IAmADrivingPort>(), FixtureTypes.Load<AppServiceImplementingADrivingPort>()])
-            .WithModule("QuestWorlds.DiceRoller", ModuleRole.DrivenAdapter, types: [FixtureTypes.Load<AdapterImplementingADrivingPort>()])
+            .WithModule("QuestWorlds.Randomness", ModuleRole.DrivenAdapter, types: [FixtureTypes.Load<AdapterImplementingADrivingPort>()])
             .Build();
 
         // Act
@@ -85,7 +85,7 @@ public class When_a_driven_adapter_implements_no_driven_port_or_a_driven_port_ha
 
         // Assert
         var violation = Assert.Single(violations);
-        Assert.Equal("QuestWorlds.DiceRoller implements no driven port", violation.ToString());
+        Assert.Equal("QuestWorlds.Randomness implements no driven port", violation.ToString());
     }
 
     [Fact]
@@ -94,7 +94,7 @@ public class When_a_driven_adapter_implements_no_driven_port_or_a_driven_port_ha
         // Arrange
         var solution = new SolutionBuilder()
             .WithModule("QuestWorlds.Resolution", ModuleRole.App, types: [FixtureTypes.Load<IAmADrivenPort>(), FixtureTypes.Load<IAmAnotherDrivenPort>()])
-            .WithModule("QuestWorlds.DiceRoller", ModuleRole.DrivenAdapter, types: [FixtureTypes.Load<AdapterImplementingADrivenPort>()])
+            .WithModule("QuestWorlds.Randomness", ModuleRole.DrivenAdapter, types: [FixtureTypes.Load<AdapterImplementingADrivenPort>()])
             .Build();
 
         // Act
@@ -111,7 +111,7 @@ public class When_a_driven_adapter_implements_no_driven_port_or_a_driven_port_ha
         // Arrange
         var solution = new SolutionBuilder()
             .WithModule("QuestWorlds.Resolution", ModuleRole.App, types: [FixtureTypes.Load<IAmADrivenPort>()])
-            .WithModule("QuestWorlds.DiceRoller", ModuleRole.DrivenAdapter, types: [FixtureTypes.Load<AdapterImplementingNothing>()])
+            .WithModule("QuestWorlds.Randomness", ModuleRole.DrivenAdapter, types: [FixtureTypes.Load<AdapterImplementingNothing>()])
             .Build();
 
         // Act
@@ -123,7 +123,7 @@ public class When_a_driven_adapter_implements_no_driven_port_or_a_driven_port_ha
                 Environment.NewLine,
                 "R5 Driven adapters implement the app's driven ports, and every driven port has one — 2 violations:",
                 "  " + FIXTURES + "IAmADrivenPort has no implementation in any Driven adapter",
-                "  QuestWorlds.DiceRoller implements no driven port",
+                "  QuestWorlds.Randomness implements no driven port",
                 "  → Make each Driven adapter implement a driven port declared in an App module, and give each driven port a Driven adapter that implements it."),
             message);
     }

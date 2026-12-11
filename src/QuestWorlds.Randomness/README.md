@@ -1,4 +1,4 @@
-# QuestWorlds.DiceRoller
+# QuestWorlds.Randomness
 
 Random dice generation module for QuestWorlds contest resolution.
 
@@ -10,7 +10,7 @@ This module is responsible for generating random D20 dice rolls. It isolates ran
 
 ```
 ┌───────────────────────────┐
-│  QuestWorlds.DiceRoller   │
+│  QuestWorlds.Randomness   │
 │                           │
 │  IDiceRoller              │
 │  - Roll() → DiceRolls     │
@@ -24,7 +24,7 @@ This module is responsible for generating random D20 dice rolls. It isolates ran
 | Type | Description |
 |------|-------------|
 | `IDiceRoller` | Public interface for generating dice rolls |
-| `DiceRollerModule` | Factory for creating dice roller instances without DI |
+| `RandomnessModule` | Factory for creating dice roller instances without DI |
 | `ServiceCollectionExtensions` | Extension methods for dependency injection registration |
 
 ## Responsibilities
@@ -40,7 +40,7 @@ This module is responsible for generating random D20 dice rolls. It isolates ran
 ### With Dependency Injection
 
 ```csharp
-services.AddDiceRollerModule();
+services.AddRandomnessModule();
 
 // Then inject IDiceRoller where needed
 public class MyService(IDiceRoller diceRoller)
@@ -56,7 +56,7 @@ public class MyService(IDiceRoller diceRoller)
 ### Without Dependency Injection
 
 ```csharp
-var diceRoller = DiceRollerModule.CreateRoller();
+var diceRoller = RandomnessModule.CreateRoller();
 var rolls = diceRoller.Roll();
 ```
 

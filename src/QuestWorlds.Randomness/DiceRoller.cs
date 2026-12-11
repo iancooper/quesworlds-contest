@@ -1,6 +1,6 @@
 using QuestWorlds.Resolution;
 
-namespace QuestWorlds.DiceRoller;
+namespace QuestWorlds.Randomness;
 
 internal class DiceRoller : IAmADiceRoller
 {

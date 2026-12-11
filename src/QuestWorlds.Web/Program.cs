@@ -1,5 +1,5 @@
 using QuestWorlds.Contest;
-using QuestWorlds.DiceRoller;
+using QuestWorlds.Randomness;
 using QuestWorlds.Outcome;
 using QuestWorlds.Resolution;
 using QuestWorlds.Session;
@@ -27,7 +27,7 @@ builder.Services.AddSessionModule();
 // configuration, and nowhere else. Absent configuration keeps today's behaviour (ADR-0008 D4).
 builder.Services.AddConfiguredSessionStore(builder.Configuration);
 
-builder.Services.AddDiceRollerModule();
+builder.Services.AddRandomnessModule();
 builder.Services.AddResolutionModule();
 builder.Services.AddOutcomeModule();
 builder.Services.AddContestModule();

@@ -27,7 +27,7 @@ The structure here is intended to show the division of an application into modul
 
 | Module                 | Purpose                                                                       |
 |------------------------|-------------------------------------------------------------------------------|
-| `DiceRoller`           | Rolls a dice                                                                  |
+| `Randomness`           | Rolls a dice                                                                  |
 | `Framing`              | An aggregate representing the contest                                         |
 | `Outcome`              | Turns the result into an outcome                                              |
 | `Resolution`           | Engine that runs the framed contest to produce the outcome                    |

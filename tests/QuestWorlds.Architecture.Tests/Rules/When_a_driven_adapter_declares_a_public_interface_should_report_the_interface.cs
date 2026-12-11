@@ -13,7 +13,7 @@ public class When_a_driven_adapter_declares_a_public_interface_should_report_the
     {
         // Arrange
         var solution = new SolutionBuilder()
-            .WithModule("QuestWorlds.DiceRoller", ModuleRole.DrivenAdapter, types: [FixtureTypes.Load<IAmAPortDeclaredByAnAdapter>()])
+            .WithModule("QuestWorlds.Randomness", ModuleRole.DrivenAdapter, types: [FixtureTypes.Load<IAmAPortDeclaredByAnAdapter>()])
             .Build();
 
         // Act
@@ -22,7 +22,7 @@ public class When_a_driven_adapter_declares_a_public_interface_should_report_the
         // Assert
         var violation = Assert.Single(violations);
         Assert.Equal(
-            "QuestWorlds.DiceRoller declares public interface " + FIXTURES + "IAmAPortDeclaredByAnAdapter",
+            "QuestWorlds.Randomness declares public interface " + FIXTURES + "IAmAPortDeclaredByAnAdapter",
             violation.ToString());
     }
 
@@ -31,7 +31,7 @@ public class When_a_driven_adapter_declares_a_public_interface_should_report_the
     {
         // Arrange
         var solution = new SolutionBuilder()
-            .WithModule("QuestWorlds.DiceRoller", ModuleRole.DrivenAdapter, types: [FixtureTypes.Load<IAmAnInternalAdapterDetail>()])
+            .WithModule("QuestWorlds.Randomness", ModuleRole.DrivenAdapter, types: [FixtureTypes.Load<IAmAnInternalAdapterDetail>()])
             .Build();
 
         // Act
@@ -61,7 +61,7 @@ public class When_a_driven_adapter_declares_a_public_interface_should_report_the
     {
         // Arrange
         var solution = new SolutionBuilder()
-            .WithModule("QuestWorlds.DiceRoller", ModuleRole.DrivenAdapter, types: [FixtureTypes.Load<IAmAPortDeclaredByAnAdapter>()])
+            .WithModule("QuestWorlds.Randomness", ModuleRole.DrivenAdapter, types: [FixtureTypes.Load<IAmAPortDeclaredByAnAdapter>()])
             .Build();
 
         // Act
@@ -72,7 +72,7 @@ public class When_a_driven_adapter_declares_a_public_interface_should_report_the
             string.Join(
                 Environment.NewLine,
                 "R4 Driven adapters declare no ports — 1 violation:",
-                "  QuestWorlds.DiceRoller declares public interface " + FIXTURES + "IAmAPortDeclaredByAnAdapter",
+                "  QuestWorlds.Randomness declares public interface " + FIXTURES + "IAmAPortDeclaredByAnAdapter",
                 "  → Move the interface into the App module that owns the concept it serves; a Driven adapter only implements ports."),
             message);
     }

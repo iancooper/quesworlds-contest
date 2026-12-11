@@ -1,6 +1,6 @@
 using Microsoft.Extensions.DependencyInjection;
 using QuestWorlds.Contest;
-using QuestWorlds.DiceRoller;
+using QuestWorlds.Randomness;
 using QuestWorlds.InMemorySessionStore;
 using QuestWorlds.Outcome;
 using QuestWorlds.Resolution;
@@ -31,7 +31,7 @@ public class When_registering_services_should_resolve_all_interfaces
     {
         // Arrange
         var services = new ServiceCollection();
-        services.AddDiceRollerModule();
+        services.AddRandomnessModule();
 
         // Act
         var provider = services.BuildServiceProvider();
@@ -78,7 +78,7 @@ public class When_registering_services_should_resolve_all_interfaces
         var services = new ServiceCollection();
         services.AddSessionModule();
         services.AddInMemorySessionStore();
-        services.AddDiceRollerModule();
+        services.AddRandomnessModule();
         services.AddResolutionModule();
         services.AddOutcomeModule();
         services.AddContestModule();

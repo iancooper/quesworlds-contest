@@ -1,11 +1,11 @@
 using QuestWorlds.Resolution;
 
-namespace QuestWorlds.DiceRoller;
+namespace QuestWorlds.Randomness;
 
 /// <summary>
-/// Factory for creating DiceRoller module components.
+/// Factory for creating Randomness module components.
 /// </summary>
-public static class DiceRollerModule
+public static class RandomnessModule
 {
     /// <summary>
     /// Creates a new dice roller instance.

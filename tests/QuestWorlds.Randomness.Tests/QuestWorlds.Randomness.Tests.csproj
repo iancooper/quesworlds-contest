@@ -19,7 +19,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\src\QuestWorlds.DiceRoller\QuestWorlds.DiceRoller.csproj" />
+    <ProjectReference Include="..\..\src\QuestWorlds.Randomness\QuestWorlds.Randomness.csproj" />
   </ItemGroup>
 
 </Project>

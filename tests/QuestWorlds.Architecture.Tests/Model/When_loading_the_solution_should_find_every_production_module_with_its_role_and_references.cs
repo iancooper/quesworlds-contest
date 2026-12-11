@@ -5,10 +5,10 @@ public class When_loading_the_solution_should_find_every_production_module_with_
     private static readonly string[] EXPECTED_MODULES =
     [
         "QuestWorlds.Contest",
-        "QuestWorlds.DiceRoller",
         "QuestWorlds.Framing",
         "QuestWorlds.InMemorySessionStore",
         "QuestWorlds.Outcome",
+        "QuestWorlds.Randomness",
         "QuestWorlds.Resolution",
         "QuestWorlds.Session",
         "QuestWorlds.SqliteSessionStore",
