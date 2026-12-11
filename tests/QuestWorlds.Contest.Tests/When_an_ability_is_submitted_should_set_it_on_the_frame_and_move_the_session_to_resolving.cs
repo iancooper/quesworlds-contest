@@ -21,6 +21,7 @@ public class When_an_ability_is_submitted_should_set_it_on_the_frame_and_move_th
     {
         var services = new ServiceCollection();
         services.AddSessionModule();
+        services.AddSingleton<IAmARandomSource, FixedRandomSource>();
         services.AddInMemorySessionStore();
         services.AddResolutionModule();
         services.AddOutcomeModule();

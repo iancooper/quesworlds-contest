@@ -21,6 +21,7 @@ public class When_a_new_contest_is_started_after_an_outcome_should_return_the_se
     {
         var services = new ServiceCollection();
         services.AddSessionModule();
+        services.AddSingleton<IAmARandomSource, FixedRandomSource>();
         services.AddInMemorySessionStore();
         services.AddResolutionModule();
         services.AddOutcomeModule();

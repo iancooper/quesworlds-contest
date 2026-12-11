@@ -17,6 +17,7 @@ public class When_registering_services_should_resolve_all_interfaces
         var services = new ServiceCollection();
         services.AddSessionModule();
         services.AddInMemorySessionStore();
+        services.AddRandomnessModule();
 
         // Act
         var provider = services.BuildServiceProvider();
@@ -24,6 +25,21 @@ public class When_registering_services_should_resolve_all_interfaces
 
         // Assert
         Assert.NotNull(coordinator);
+    }
+
+    [Fact]
+    public void Should_resolve_IAmARandomSource()
+    {
+        // Arrange
+        var services = new ServiceCollection();
+        services.AddRandomnessModule();
+
+        // Act
+        var provider = services.BuildServiceProvider();
+        var source = provider.GetService<IAmARandomSource>();
+
+        // Assert
+        Assert.NotNull(source);
     }
 
     [Fact]

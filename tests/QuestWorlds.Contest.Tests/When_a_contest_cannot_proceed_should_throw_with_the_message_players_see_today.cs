@@ -24,6 +24,7 @@ public class When_a_contest_cannot_proceed_should_throw_with_the_message_players
     {
         var services = new ServiceCollection();
         services.AddSessionModule();
+        services.AddSingleton<IAmARandomSource, FixedRandomSource>();
         services.AddInMemorySessionStore();
         services.AddResolutionModule();
         services.AddOutcomeModule();

@@ -21,6 +21,7 @@ public class When_a_contest_is_resolved_should_return_the_outcome_of_the_rolled_
     {
         var services = new ServiceCollection();
         services.AddSessionModule();
+        services.AddSingleton<IAmARandomSource, FixedRandomSource>();
         services.AddInMemorySessionStore();
         services.AddResolutionModule();
         services.AddOutcomeModule();

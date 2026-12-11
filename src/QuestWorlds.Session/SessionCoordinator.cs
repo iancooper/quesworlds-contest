@@ -2,10 +2,10 @@ namespace QuestWorlds.Session;
 
 internal class SessionCoordinator : ISessionCoordinator
 {
-    private readonly ISessionIdGenerator _idGenerator;
+    private readonly SessionIdGenerator _idGenerator;
     private readonly IAmASessionStore _store;
 
-    public SessionCoordinator(ISessionIdGenerator idGenerator, IAmASessionStore store)
+    public SessionCoordinator(SessionIdGenerator idGenerator, IAmASessionStore store)
     {
         _idGenerator = idGenerator;
         _store = store;

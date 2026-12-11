@@ -21,6 +21,7 @@ public class When_a_modifier_is_applied_should_change_the_resolution_and_leave_t
     {
         var services = new ServiceCollection();
         services.AddSessionModule();
+        services.AddSingleton<IAmARandomSource, FixedRandomSource>();
         services.AddInMemorySessionStore();
         services.AddResolutionModule();
         services.AddOutcomeModule();

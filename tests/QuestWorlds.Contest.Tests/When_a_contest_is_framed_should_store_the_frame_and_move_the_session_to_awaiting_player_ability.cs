@@ -21,6 +21,7 @@ public class When_a_contest_is_framed_should_store_the_frame_and_move_the_sessio
     {
         var services = new ServiceCollection();
         services.AddSessionModule();
+        services.AddSingleton<IAmARandomSource, FixedRandomSource>();
         services.AddInMemorySessionStore();
         services.AddResolutionModule();
         services.AddOutcomeModule();
