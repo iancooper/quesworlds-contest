@@ -276,7 +276,7 @@ The coordinator's tests (4.3–4.8) share one arrangement. A real container is b
     - Add an internal `ContestCoordinator`, registered in `AddContestModule()`, with framing only
     - Transition the session through `ISessionCoordinator`. The coordinator decides the state (ADR-0012 D2).
 
-- [ ] **4.4 TEST + IMPLEMENT: submitting an ability sets it on the frame and moves the session to resolving**
+- [x] **4.4 TEST + IMPLEMENT: submitting an ability sets it on the frame and moves the session to resolving**
   - **USE COMMAND**: `/tdd:test-first when an ability is submitted should set it on the frame and move the session to resolving`
   - Test location: `tests/QuestWorlds.Contest.Tests`
   - Test file: `When_an_ability_is_submitted_should_set_it_on_the_frame_and_move_the_session_to_resolving.cs`
