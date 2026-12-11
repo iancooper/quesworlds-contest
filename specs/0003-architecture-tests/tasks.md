@@ -349,7 +349,7 @@ The coordinator's tests (4.3–4.8) share one arrangement. A real container is b
       - **every** `Web.Tests` SignalR test passes unchanged (FR10)
       - the app runs (`/run`), and one contest is played through to an outcome in the browser
 
-- [ ] **4.10 Delete `ContestResolver.Resolve(frame)`** *(structural)*
+- [x] **4.10 Delete `ContestResolver.Resolve(frame)`** *(structural)*
   - Remove the overload from `ContestResolver` and `IContestResolver`, with its doc comment (ADR-0012 D5, V1)
   - **Validated by**: the solution builds, with no caller anywhere, and every test passes. R2's real-solution test is **not** added yet, because V2 still fails it. It lands in 5.3.
   - **Commit**: structural only
