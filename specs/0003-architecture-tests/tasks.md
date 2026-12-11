@@ -298,7 +298,7 @@ The coordinator's tests (4.3–4.8) share one arrangement. A real container is b
   - Implementation should:
     - Delegate readiness to `ContestFrame.IsReadyForResolution`, rolls to `IAmADiceRoller`, successes to `IContestResolver`, and benefits to `IOutcomeInterpreter`. The coordinator holds the sequence and decides the state only (ADR-0012 *Key Components*).
 
-- [ ] **4.6 TEST + IMPLEMENT: a modifier changes the resolution and leaves the session state unchanged**
+- [x] **4.6 TEST + IMPLEMENT: a modifier changes the resolution and leaves the session state unchanged**
   - **USE COMMAND**: `/tdd:test-first when a modifier is applied should change the resolution and leave the session state unchanged`
   - Test location: `tests/QuestWorlds.Contest.Tests`
   - Test file: `When_a_modifier_is_applied_should_change_the_resolution_and_leave_the_session_state_unchanged.cs`
