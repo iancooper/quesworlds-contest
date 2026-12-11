@@ -1,3 +1,4 @@
+using QuestWorlds.Contest;
 using QuestWorlds.DiceRoller;
 using QuestWorlds.Outcome;
 using QuestWorlds.Resolution;
@@ -29,6 +30,7 @@ builder.Services.AddConfiguredSessionStore(builder.Configuration);
 builder.Services.AddDiceRollerModule();
 builder.Services.AddResolutionModule();
 builder.Services.AddOutcomeModule();
+builder.Services.AddContestModule();
 
 var app = builder.Build();
 

@@ -1,4 +1,5 @@
 using Microsoft.Extensions.DependencyInjection;
+using QuestWorlds.Contest;
 using QuestWorlds.DiceRoller;
 using QuestWorlds.InMemorySessionStore;
 using QuestWorlds.Outcome;
@@ -68,5 +69,25 @@ public class When_registering_services_should_resolve_all_interfaces
 
         // Assert
         Assert.NotNull(interpreter);
+    }
+
+    [Fact]
+    public void Should_resolve_IAmAContestCoordinator()
+    {
+        // Arrange
+        var services = new ServiceCollection();
+        services.AddSessionModule();
+        services.AddInMemorySessionStore();
+        services.AddDiceRollerModule();
+        services.AddResolutionModule();
+        services.AddOutcomeModule();
+        services.AddContestModule();
+
+        // Act
+        var provider = services.BuildServiceProvider();
+        var coordinator = provider.GetService<IAmAContestCoordinator>();
+
+        // Assert
+        Assert.NotNull(coordinator);
     }
 }
