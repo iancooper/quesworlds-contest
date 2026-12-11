@@ -236,7 +236,7 @@ Fixtures live under `QuestWorlds.Architecture.Tests.Fixtures.<Rule>` in the test
 
 ## Phase 4: ADR-0012, the contest driving port
 
-- [ ] **4.1 TEST + IMPLEMENT: driven adapters declare no ports and implement the app's driven ports (real solution)**
+- [x] **4.1 TEST + IMPLEMENT: driven adapters declare no ports and implement the app's driven ports (real solution)**
   - **USE COMMAND**: `/tdd:test-first when checking the solution driven adapters should declare no ports and implement the apps driven ports`
   - Test location: `tests/QuestWorlds.Architecture.Tests/Rules`
   - Test files:
