@@ -34,8 +34,9 @@ internal sealed class ContestCoordinator : IAmAContestCoordinator
     public async Task<SessionState> FrameContestAsync(string sessionId, string prize, TargetNumber resistance, CancellationToken cancellationToken = default)
     {
         var frame = new ContestFrame(prize, resistance);
-        await _frameStore.SaveFrameAsync(sessionId, frame, cancellationToken);
+        // Transition first so an unknown session is refused before any frame is stored for it.
         await _sessionCoordinator.TransitionSessionStateAsync(sessionId, SessionState.AwaitingPlayerAbility, cancellationToken);
+        await _frameStore.SaveFrameAsync(sessionId, frame, cancellationToken);
         return SessionState.AwaitingPlayerAbility;
     }
 
@@ -64,6 +65,8 @@ internal sealed class ContestCoordinator : IAmAContestCoordinator
     {
         var frame = await _frameStore.GetFrameAsync(sessionId, cancellationToken)
             ?? throw new InvalidOperationException("No contest has been framed");
+        if (!frame.IsReadyForResolution)
+            throw new InvalidOperationException("Contest is not ready for resolution - player ability required");
         var rolls = _diceRoller.Roll();
         var result = _contestResolver.Resolve(frame, rolls);
         var outcome = _outcomeInterpreter.Interpret(result, frame);
@@ -73,6 +76,9 @@ internal sealed class ContestCoordinator : IAmAContestCoordinator
     }
 
     /// <inheritdoc />
-    public Task<SessionState> StartNewContestAsync(string sessionId, CancellationToken cancellationToken = default) =>
-        throw new NotImplementedException();
+    public async Task<SessionState> StartNewContestAsync(string sessionId, CancellationToken cancellationToken = default)
+    {
+        await _sessionCoordinator.TransitionSessionStateAsync(sessionId, SessionState.FramingContest, cancellationToken);
+        return SessionState.FramingContest;
+    }
 }
