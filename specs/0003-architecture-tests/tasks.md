@@ -251,7 +251,7 @@ Fixtures live under `QuestWorlds.Architecture.Tests.Fixtures.<Rule>` in the test
     - Move `ContestHub` and `Web.Tests`' resolve-all-interfaces test to the new name
     - **Validated by**: both new tests green, and every existing test passes with only the name change
 
-- [ ] **4.2 Add the `QuestWorlds.Contest` module** *(structural)*
+- [x] **4.2 Add the `QuestWorlds.Contest` module** *(structural)*
   - New `src/QuestWorlds.Contest`, role `App`, referencing Framing, Session, Resolution and Outcome (ADR-0012 D1)
   - Declares `IAmAContestCoordinator` and `ResolvedContest` (ADR-0012 D2). An `AddContestModule()` registers nothing yet.
   - New `tests/QuestWorlds.Contest.Tests`, referencing the module, `InMemorySessionStore` and the other app modules
@@ -263,7 +263,7 @@ Fixtures live under `QuestWorlds.Architecture.Tests.Fixtures.<Rule>` in the test
 
 The coordinator's tests (4.3–4.8) share one arrangement. A real container is built from `AddSessionModule()`, `AddInMemorySessionStore()`, `AddResolutionModule()`, `AddOutcomeModule()` and `AddContestModule()`, plus a **fixed** `IAmADiceRoller` test double (a double for another module, as `testing.md` permits). Everything is resolved through exports.
 
-- [ ] **4.3 TEST + IMPLEMENT: framing a contest stores the frame and moves the session to awaiting the player's ability**
+- [x] **4.3 TEST + IMPLEMENT: framing a contest stores the frame and moves the session to awaiting the player's ability**
   - **USE COMMAND**: `/tdd:test-first when a contest is framed should store the frame and move the session to awaiting player ability`
   - Test location: `tests/QuestWorlds.Contest.Tests`
   - Test file: `When_a_contest_is_framed_should_store_the_frame_and_move_the_session_to_awaiting_player_ability.cs`
