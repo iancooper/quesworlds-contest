@@ -358,7 +358,7 @@ The coordinator's tests (4.3–4.8) share one arrangement. A real container is b
 
 ## Phase 5: ADR-0013, the randomness driven adapters
 
-- [ ] **5.1 Rename `QuestWorlds.DiceRoller` to `QuestWorlds.Randomness`** *(structural)*
+- [x] **5.1 Rename `QuestWorlds.DiceRoller` to `QuestWorlds.Randomness`** *(structural)*
   - The project, folder, namespace and test project (`QuestWorlds.Randomness.Tests`). `AddDiceRollerModule` → `AddRandomnessModule`. Update `QuestWorlds.slnx`, `Web`'s references, the Architecture tests' references, and `Web.Tests` (ADR-0013 D3, *Implementation* step 1).
   - Role stays `DrivenAdapter`
   - Replace `QuestWorlds.DiceRoller` with `QuestWorlds.Randomness` in the expected module set in 2.1's test
