@@ -20,6 +20,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\src\QuestWorlds.Contest\QuestWorlds.Contest.csproj" />
     <ProjectReference Include="..\..\src\QuestWorlds.DiceRoller\QuestWorlds.DiceRoller.csproj" />
     <ProjectReference Include="..\..\src\QuestWorlds.Framing\QuestWorlds.Framing.csproj" />
     <ProjectReference Include="..\..\src\QuestWorlds.InMemorySessionStore\QuestWorlds.InMemorySessionStore.csproj" />
