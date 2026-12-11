@@ -285,7 +285,7 @@ The coordinator's tests (4.3–4.8) share one arrangement. A real container is b
     - The stored frame has ability `Swim`, rating `15M`, and `IsReadyForResolution` true
   - **⛔ STOP HERE - WAIT FOR USER APPROVAL in IDE before implementing**
 
-- [ ] **4.5 TEST + IMPLEMENT: resolving returns the outcome of the rolled dice and clears the frame**
+- [x] **4.5 TEST + IMPLEMENT: resolving returns the outcome of the rolled dice and clears the frame**
   - **USE COMMAND**: `/tdd:test-first when a contest is resolved should return the outcome of the rolled dice and clear the frame`
   - Test location: `tests/QuestWorlds.Contest.Tests`
   - Test file: `When_a_contest_is_resolved_should_return_the_outcome_of_the_rolled_dice_and_clear_the_frame.cs`
