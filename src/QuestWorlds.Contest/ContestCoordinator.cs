@@ -1,4 +1,6 @@
 using QuestWorlds.Framing;
+using QuestWorlds.Outcome;
+using QuestWorlds.Resolution;
 using QuestWorlds.Session;
 
 namespace QuestWorlds.Contest;
@@ -10,11 +12,22 @@ internal sealed class ContestCoordinator : IAmAContestCoordinator
 {
     private readonly ISessionCoordinator _sessionCoordinator;
     private readonly IAmAContestFrameStore _frameStore;
+    private readonly IAmADiceRoller _diceRoller;
+    private readonly IContestResolver _contestResolver;
+    private readonly IOutcomeInterpreter _outcomeInterpreter;
 
-    public ContestCoordinator(ISessionCoordinator sessionCoordinator, IAmAContestFrameStore frameStore)
+    public ContestCoordinator(
+        ISessionCoordinator sessionCoordinator,
+        IAmAContestFrameStore frameStore,
+        IAmADiceRoller diceRoller,
+        IContestResolver contestResolver,
+        IOutcomeInterpreter outcomeInterpreter)
     {
         _sessionCoordinator = sessionCoordinator;
         _frameStore = frameStore;
+        _diceRoller = diceRoller;
+        _contestResolver = contestResolver;
+        _outcomeInterpreter = outcomeInterpreter;
     }
 
     /// <inheritdoc />
@@ -42,8 +55,17 @@ internal sealed class ContestCoordinator : IAmAContestCoordinator
         throw new NotImplementedException();
 
     /// <inheritdoc />
-    public Task<ResolvedContest> ResolveAsync(string sessionId, CancellationToken cancellationToken = default) =>
-        throw new NotImplementedException();
+    public async Task<ResolvedContest> ResolveAsync(string sessionId, CancellationToken cancellationToken = default)
+    {
+        var frame = await _frameStore.GetFrameAsync(sessionId, cancellationToken)
+            ?? throw new InvalidOperationException("No contest has been framed");
+        var rolls = _diceRoller.Roll();
+        var result = _contestResolver.Resolve(frame, rolls);
+        var outcome = _outcomeInterpreter.Interpret(result, frame);
+        await _sessionCoordinator.TransitionSessionStateAsync(sessionId, SessionState.ShowingOutcome, cancellationToken);
+        await _frameStore.ClearFrameAsync(sessionId, cancellationToken);
+        return new ResolvedContest(outcome, SessionState.ShowingOutcome);
+    }
 
     /// <inheritdoc />
     public Task<SessionState> StartNewContestAsync(string sessionId, CancellationToken cancellationToken = default) =>
