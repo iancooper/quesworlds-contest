@@ -365,7 +365,7 @@ The coordinator's tests (4.3–4.8) share one arrangement. A real container is b
   - **Validated by**: every test passes unchanged except for names
   - **Commit**: structural only. Say in the commit message that the `DiceRoller` module is now `Randomness`, for the talk's slides (ADR-0013 *Risks*).
 
-- [ ] **5.2 TEST + IMPLEMENT: the cryptographic random source chooses only within range**
+- [x] **5.2 TEST + IMPLEMENT: the cryptographic random source chooses only within range**
   - **USE COMMAND**: `/tdd:test-first when the random source is asked for a choice should answer within range`
   - Test location: `tests/QuestWorlds.Randomness.Tests`
   - Test file: `When_the_random_source_is_asked_for_a_choice_should_answer_within_range.cs`
