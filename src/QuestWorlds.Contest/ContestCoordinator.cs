@@ -51,8 +51,13 @@ internal sealed class ContestCoordinator : IAmAContestCoordinator
     }
 
     /// <inheritdoc />
-    public Task ApplyModifierAsync(string sessionId, Modifier modifier, CancellationToken cancellationToken = default) =>
-        throw new NotImplementedException();
+    public async Task ApplyModifierAsync(string sessionId, Modifier modifier, CancellationToken cancellationToken = default)
+    {
+        var frame = await _frameStore.GetFrameAsync(sessionId, cancellationToken)
+            ?? throw new InvalidOperationException("No contest has been framed");
+        frame.ApplyModifier(modifier);
+        await _frameStore.SaveFrameAsync(sessionId, frame, cancellationToken);
+    }
 
     /// <inheritdoc />
     public async Task<ResolvedContest> ResolveAsync(string sessionId, CancellationToken cancellationToken = default)
