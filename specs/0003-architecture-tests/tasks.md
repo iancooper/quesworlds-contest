@@ -380,7 +380,7 @@ The coordinator's tests (4.3–4.8) share one arrangement. A real container is b
     - `Randomness` gains a reference to `Session`, so R6 still passes, because `Session` is App
   - **Review point**: confirm the class uses `RandomNumberGenerator`, **not** `Random`. No test can tell the two apart (ADR-0013 *Risks*).
 
-- [ ] **5.3 TEST + IMPLEMENT: a session id is composed from the random source's choices, and the app does no I/O (real solution)**
+- [x] **5.3 TEST + IMPLEMENT: a session id is composed from the random source's choices, and the app does no I/O (real solution)**
   - **USE COMMAND**: `/tdd:test-first when a session is created should compose its id from the random source's choices, and the solution's app should do no io`
   - Test location: `tests/QuestWorlds.Session.Tests` and `tests/QuestWorlds.Architecture.Tests/Rules`
   - Test files:
