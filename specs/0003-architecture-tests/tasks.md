@@ -333,7 +333,7 @@ The coordinator's tests (4.3–4.8) share one arrangement. A real container is b
     - A new contest can then be framed
   - **⛔ STOP HERE - WAIT FOR USER APPROVAL in IDE before implementing**
 
-- [ ] **4.9 TEST + IMPLEMENT: driving adapters reach the app only through driving ports (real solution)**
+- [x] **4.9 TEST + IMPLEMENT: driving adapters reach the app only through driving ports (real solution)**
   - **USE COMMAND**: `/tdd:test-first when checking the solution driving adapters should reach the app only through driving ports`
   - Test location: `tests/QuestWorlds.Architecture.Tests/Rules`
   - Test file: `When_checking_the_solution_driving_adapters_should_reach_the_app_only_through_driving_ports.cs` (R7)
