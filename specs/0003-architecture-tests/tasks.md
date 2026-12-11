@@ -324,7 +324,7 @@ The coordinator's tests (4.3–4.8) share one arrangement. A real container is b
     | `ResolveAsync` before an ability is submitted | `InvalidOperationException` | `Contest is not ready for resolution - player ability required` |
   - **⛔ STOP HERE - WAIT FOR USER APPROVAL in IDE before implementing**
 
-- [ ] **4.8 TEST + IMPLEMENT: starting a new contest returns the session to framing**
+- [x] **4.8 TEST + IMPLEMENT: starting a new contest returns the session to framing**
   - **USE COMMAND**: `/tdd:test-first when a new contest is started after an outcome should return the session to framing`
   - Test location: `tests/QuestWorlds.Contest.Tests`
   - Test file: `When_a_new_contest_is_started_after_an_outcome_should_return_the_session_to_framing.cs`
