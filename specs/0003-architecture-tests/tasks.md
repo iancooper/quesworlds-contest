@@ -419,7 +419,7 @@ The coordinator's tests (4.3–4.8) share one arrangement. A real container is b
   - `dotnet test` on the whole solution is green (AC10)
   - Play one contest end to end in the browser, from framing through a modifier to the outcome, and then start a new contest
 
-- [ ] **6.4 Record the loop closed** *(docs)*
+- [x] **6.4 Record the loop closed** *(docs)*
   - Tick every task here and the spec README's *Implementation* box
   - Recalculate the coupling table and compare it with ADR-0012 and ADR-0013 *Coupling*. Record any difference in the spec README.
 
