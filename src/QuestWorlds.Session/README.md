@@ -4,7 +4,7 @@ Session management module for coordinating GM and player participation.
 
 ## Overview
 
-This module manages contest sessions, including session creation, player joining, and state tracking. It declares where sessions are kept — `IAmASessionStore` — and implements none of it; a host chooses a store module and registers it.
+This module manages contest sessions, including session creation, player joining, and state tracking. It declares where sessions are kept — `IAmASessionStore` — and where its unpredictable choices come from — `IAmARandomSource` — and implements neither; a host chooses a store module and registers it, and `Randomness` supplies the random source.
 
 ## Architecture
 
@@ -12,11 +12,13 @@ This module manages contest sessions, including session creation, player joining
 ┌─────────────────────────────────────────────────────────────────┐
 │                    QuestWorlds.Session                          │
 │  ┌─────────────────────┐  ┌─────────────────────────────────┐  │
-│  │  ISessionCoordinator │  │      ISessionIdGenerator       │  │
-│  │  (Role: Coordinator) │  │    (Role: Identity Provider)   │  │
+│  │  ISessionCoordinator │  │        SessionIdGenerator       │  │
+│  │  (Role: Coordinator) │  │   (Role: Identity Provider)     │  │
 │  └──────────┬──────────┘  └──────────────┬──────────────────┘  │
-│             │                            │                      │
-│             ▼                            ▼                      │
+│             │                            │ chooses via         │
+│             │                            ▼                      │
+│             │                  IAmARandomSource (port)          │
+│             ▼                                                   │
 │  ┌─────────────────────────────────────────────────────────┐   │
 │  │                    IAmASessionStore                      │   │
 │  │               (Role: Information Holder)                 │   │
@@ -41,6 +43,7 @@ The arrow points inward: this module references nothing, and the stores referenc
 |------|-------------|
 | `ISessionCoordinator` | Main entry point for session operations |
 | `IAmASessionStore` | Port a store module implements to hold sessions |
+| `IAmARandomSource` | Port `Randomness` implements: `Next(exclusiveMax)` makes the unpredictable choices an id is composed from |
 | `Session` | Represents a contest session with GM and players |
 | `Participant` | Represents a participant (GM or Player) |
 | `ParticipantRole` | Enum for participant roles (GM, Player) |
@@ -52,8 +55,7 @@ The arrow points inward: this module references nothing, and the stores referenc
 
 | Type | Description |
 |------|-------------|
-| `ISessionIdGenerator` | Generates unique session IDs |
-| `SessionIdGenerator` | Implementation using cryptographic random |
+| `SessionIdGenerator` | Knows the id format and composes an id from the random source's choices |
 | `SessionCoordinator` | Implementation of ISessionCoordinator |
 
 ## Session States
@@ -72,7 +74,8 @@ Session IDs are 6-character alphanumeric codes:
 - Uses alphabet: `ABCDEFGHJKMNPQRSTUVWXYZ23456789` (excludes ambiguous characters like 0/O, 1/I/L)
 - Provides 30^6 = 729 million possible IDs
 - Easy to read aloud and type
-- Cryptographically random
+- Cryptographically random, because the choices come from the random source port, whose production implementation is cryptographic
+- The format stays here; only the choosing is delegated (ADR-0013 D2)
 
 ## Usage
 
@@ -81,6 +84,7 @@ Session IDs are 6-character alphanumeric codes:
 ```csharp
 services.AddSessionModule();
 services.AddInMemorySessionStore();  // or any other store module; exactly one
+services.AddRandomnessModule();      // implements IAmARandomSource
 
 // Then inject ISessionCoordinator where needed
 public class MyService(ISessionCoordinator sessions)
@@ -101,7 +105,7 @@ public class MyService(ISessionCoordinator sessions)
 ### Without Dependency Injection
 
 ```csharp
-var coordinator = SessionModule.CreateCoordinator(new InMemorySessionStore());
+var coordinator = SessionModule.CreateCoordinator(new InMemorySessionStore(), randomSource);
 var session = await coordinator.CreateSessionAsync("GameMaster", "connection-123");
 ```
 
@@ -109,6 +113,7 @@ var session = await coordinator.CreateSessionAsync("GameMaster", "connection-123
 
 - **Storage is a port**: `IAmASessionStore` is public and this module implements none of it, so a host can choose its store (ADR-0007, ADR-0008)
 - **The coordinator saves what it changes**: a store may hand back a copy, so a change that is not saved is a change that did not happen (ADR-0007 D5, D7)
+- **Randomness is a port**: `IAmARandomSource` is public and this module implements none of it, so `Session` does no I/O and the id format can be tested with a fixed source (ADR-0013)
 - **Internal Implementation**: id generation and coordination are internal; only the ports and the types they carry are public
 - **Connection Tracking**: Stores SignalR connection IDs for real-time updates
 
@@ -121,5 +126,6 @@ var session = await coordinator.CreateSessionAsync("GameMaster", "connection-123
 
 - [ADR-0007: Session Storage Port](../../docs/adr/0007-session-storage-port.md)
 - [ADR-0008: Session Store Module Composition](../../docs/adr/0008-session-store-module-composition.md)
+- [ADR-0013: Randomness Driven Adapters](../../docs/adr/0013-randomness-driven-adapters.md)
 - [ADR-0002: Session Management](../../docs/adr/0002-session-management.md)
 - [ADR-0001: User Interface Architecture](../../docs/adr/0001-user-interface-architecture.md)

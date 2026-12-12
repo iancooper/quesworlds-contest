@@ -4,7 +4,7 @@ Date: 2026-01-26
 
 ## Status
 
-Accepted — **superseded in part** by [ADR-0007](0007-session-storage-port.md), [ADR-0008](0008-session-store-module-composition.md), [ADR-0009](0009-sqlite-session-store.md) and [ADR-0010](0010-contest-frame-storage-port.md).
+Accepted — **superseded in part** by [ADR-0007](0007-session-storage-port.md), [ADR-0008](0008-session-store-module-composition.md), [ADR-0009](0009-sqlite-session-store.md) and [ADR-0010](0010-contest-frame-storage-port.md), and in part by [ADR-0013](0013-randomness-driven-adapters.md): the id generator's interface is gone, and the id format stays (ADR-0013 D2).
 
 The Session module's shape, roles, session id design and SignalR integration all stand. What no longer holds is everything this ADR says about **storage**:
 

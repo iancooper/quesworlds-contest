@@ -25,16 +25,26 @@ The main purpose of this repository is to support a talk on modules in C# and no
 
 The structure here is intended to show the division of an application into modules. As with all presentations that support talks, the actual division here is a little granular for the complexity of the problem. However, as capabilities are added — persistence of sessions and contests has since arrived, and sequences, a more complex form of contest, have not — the division begins to be more useful. The code also becomes more complex.
 
-| Module                 | Purpose                                                                       |
-|------------------------|-------------------------------------------------------------------------------|
-| `Randomness`           | Rolls a dice                                                                  |
-| `Framing`              | An aggregate representing the contest                                         |
-| `Outcome`              | Turns the result into an outcome                                              |
-| `Resolution`           | Engine that runs the framed contest to produce the outcome                    |
-| `Session`              | Creates the session that players join                                         |
-| `InMemorySessionStore` | Keeps sessions **and their contest frames** in memory; lost on restart         |
-| `SqliteSessionStore`   | Keeps sessions **and their contest frames** in a SQLite file; survives restart |
-| `Web`                  | The web interface, powered by SignalR, and the composition root               |
+| Module                 | Role           | Purpose                                                                       |
+|------------------------|----------------|-------------------------------------------------------------------------------|
+| `Contest`              | App            | Runs a contest from framing to outcome; the driving port the web interface uses |
+| `Framing`              | App            | An aggregate representing the contest                                         |
+| `Outcome`              | App            | Turns the result into an outcome                                              |
+| `Resolution`           | App            | Engine that runs the framed contest to produce the outcome                    |
+| `Session`              | App            | Creates the session that players join                                         |
+| `Randomness`           | Driven adapter | Supplies the app's randomness: dice rolls and session-id choices              |
+| `InMemorySessionStore` | Driven adapter | Keeps sessions **and their contest frames** in memory; lost on restart         |
+| `SqliteSessionStore`   | Driven adapter | Keeps sessions **and their contest frames** in a SQLite file; survives restart |
+| `Web`                  | Driving adapter | The web interface, powered by SignalR, and the composition root              |
+
+Every production module declares one role in its project file, and the layout follows Ports and
+Adapters: the app owns its ports, driven adapters implement them, and driving adapters reach the app
+only through its driving ports. Eight architecture rules keep it so: R1 every production module
+declares exactly one role; R2 the app does no I/O; R3 the app depends only on the app; R4 driven
+adapters declare no ports; R5 driven adapters implement the app's ports; R6 driven adapters depend
+only on the app; R7 driving adapters reach the app only through driving ports; R8 nothing references
+a test project. The tests in `tests/QuestWorlds.Architecture.Tests` are the definitive statement of
+the rules, and a failing rule names the type and the remedy. See ADR-0011.
 
 Both stores hold contest frames as well as sessions, which the name does not say. A session without
 its contest is not a restored game — it is a restored lobby — so one class implements both ports and
