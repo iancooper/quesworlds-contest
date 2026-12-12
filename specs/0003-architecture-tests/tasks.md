@@ -409,7 +409,7 @@ The coordinator's tests (4.3–4.8) share one arrangement. A real container is b
   - Module READMEs: add `src/QuestWorlds.Contest/README.md`, update the Randomness module's README, and update `Session`'s README (it gains the random-source port)
   - ADR-0006 status: *superseded in part* by ADR-0012 and ADR-0013. ADR-0002 status: the id generator's interface is gone, and the format stays (ADR-0013 D2).
 
-- [ ] **6.2 Verify the suite meets its non-functional requirements** *(verification)*
+- [x] **6.2 Verify the suite meets its non-functional requirements** *(verification)*
   - Run `dotnet test tests/QuestWorlds.Architecture.Tests` on a warm build three times, and record the timings. Each must be **under 5 s** (NFR *Fast*).
   - Search the test project for anything that silences a rule for one type: an attribute, a skip, a per-type exclusion. There must be none (NFR *Hard to bypass*).
   - Confirm each of R1–R8 has both a real-solution test and at least one fixture test (AC8)
