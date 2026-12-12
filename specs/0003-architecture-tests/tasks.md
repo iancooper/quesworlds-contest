@@ -414,7 +414,7 @@ The coordinator's tests (4.3–4.8) share one arrangement. A real container is b
   - Search the test project for anything that silences a rule for one type: an attribute, a skip, a per-type exclusion. There must be none (NFR *Hard to bypass*).
   - Confirm each of R1–R8 has both a real-solution test and at least one fixture test (AC8)
 
-- [ ] **6.3 Verify nothing players see has changed** *(verification)*
+- [x] **6.3 Verify nothing players see has changed** *(verification)*
   - `git diff main -- tests/QuestWorlds.Web.Tests` shows only the edits named in 4.1, 4.9 and 5.3: the dice-port rename, the coordinator registration, and the random-source registration (FR10)
   - `dotnet test` on the whole solution is green (AC10)
   - Play one contest end to end in the browser, from framing through a modifier to the outcome, and then start a new contest
