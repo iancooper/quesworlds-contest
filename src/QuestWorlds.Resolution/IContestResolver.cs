@@ -15,12 +15,4 @@ public interface IContestResolver
     /// <returns>The resolution result containing successes, winner, and degree of victory/defeat.</returns>
     /// <exception cref="InvalidOperationException">Thrown when the frame is not ready for resolution.</exception>
     ResolutionResult Resolve(ContestFrame frame, DiceRolls rolls);
-
-    /// <summary>
-    /// Resolves a contest by generating dice rolls internally. Convenience method for production use.
-    /// </summary>
-    /// <param name="frame">The contest frame containing target numbers and ability information.</param>
-    /// <returns>The resolution result containing successes, winner, and degree of victory/defeat.</returns>
-    /// <exception cref="InvalidOperationException">Thrown when the frame is not ready for resolution.</exception>
-    ResolutionResult Resolve(ContestFrame frame);
 }

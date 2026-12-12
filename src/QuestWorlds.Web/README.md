@@ -21,7 +21,7 @@ This is the main web application that provides the user interface and real-time 
 ┌─────────────────────────────────────────────────────────────────┐
 │                     Domain Modules                              │
 │  ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌────────┐│
-│  │ Session  │ │ Framing  │ │DiceRoller│ │Resolution│ │ Outcome││
+│  │ Session  │ │ Framing  │ │Random.. │ │Resolution│ │ Outcome││
 │  └──────────┘ └──────────┘ └──────────┘ └──────────┘ └────────┘│
 └─────────────────────────────────────────────────────────────────┘
 ```
@@ -98,7 +98,7 @@ public interface IContestFrameStore
 4. **Player submits ability** → `ContestHub.SubmitAbility()` → Frame updated with ability
 5. **GM applies modifiers** → `ContestHub.ApplyModifier()` → Modifiers added to frame
 6. **GM triggers resolution** → `ContestHub.ResolveContest()`:
-   - DiceRoller generates rolls
+   - Randomness generates rolls
    - Resolution module calculates result
    - Outcome module interprets result
    - Result broadcast to all participants
@@ -110,7 +110,7 @@ The web application is configured in `Program.cs`:
 ```csharp
 // Add domain modules
 builder.Services.AddSessionModule();
-builder.Services.AddDiceRollerModule();
+builder.Services.AddRandomnessModule();
 builder.Services.AddResolutionModule();
 builder.Services.AddOutcomeModule();
 

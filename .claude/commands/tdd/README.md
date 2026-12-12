@@ -4,7 +4,7 @@ This directory contains Claude Code commands that enforce Test-Driven Developmen
 
 ## Commands
 
-### `/test-first <behavior description>`
+### `/tdd:test-first <behavior description>`
 
 Guides you through the Red-Green-Refactor TDD cycle with a **mandatory approval gate** before implementation.
 
@@ -12,7 +12,7 @@ Guides you through the Red-Green-Refactor TDD cycle with a **mandatory approval 
 
 **Usage:**
 ```bash
-/test-first when an invalid message is received it should be sent to the dead letter queue
+/tdd:test-first when an invalid message is received it should be sent to the dead letter queue
 ```
 
 **Workflow:**
@@ -57,7 +57,7 @@ This command enforces that requirement automatically, ensuring:
 
 ## Integration with Spec Workflow
 
-The `/test-first` command can be used standalone or as part of the [specification workflow](../spec/README.md).
+The `/tdd:test-first` command can be used standalone or as part of the [specification workflow](../spec/README.md).
 
 - **Standalone**: Use anytime you want to add behavior with TDD
 - **With /spec:implement**: The spec implement command uses the same TDD workflow with approval gates
@@ -65,7 +65,7 @@ The `/test-first` command can be used standalone or as part of the [specificatio
 ## Example Session
 
 ```bash
-$ /test-first when a message fails to send it should retry with exponential backoff
+$ /tdd:test-first when a message fails to send it should retry with exponential backoff
 
 🔴 RED: Writing test...
 [Claude shows test code]
@@ -91,7 +91,7 @@ Should I commit these changes?
 ## Best Practices
 
 1. **Start small**: Write the simplest test that moves you toward your goal
-2. **One behavior at a time**: Use `/test-first` multiple times to build up functionality
+2. **One behavior at a time**: Use `/tdd:test-first` multiple times to build up functionality
 3. **Review the test carefully**: The test is your specification - make sure it's correct before approving
 4. **Trust the process**: Don't skip ahead to implementation - the approval gate is there for a reason
 5. **Refactor regularly**: Take advantage of the refactor phase to improve design while tests are green
@@ -99,5 +99,5 @@ Should I commit these changes?
 ## Future Commands
 
 Planned TDD commands:
-- `/tdd:refactor` - Separate refactoring workflow following "Tidy First" principles (see `/tidy-first`)
+- `/tdd:refactor` - Separate refactoring workflow following "Tidy First" principles (see `/refactor:tidy-first`)
 - `/tdd:coverage` - Analyze test coverage and suggest missing tests

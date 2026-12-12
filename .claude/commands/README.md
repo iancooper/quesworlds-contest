@@ -7,16 +7,16 @@ This directory contains Claude Code skills (slash commands) that enforce Brighte
 Skills are invoked using slash commands in Claude Code:
 
 ```bash
-/test-first <behavior description>    # TDD with mandatory approval
-/adr <title>                          # Create Architecture Decision Record
-/tidy-first <change description>      # Separate structural from behavioral changes
+/tdd:test-first <behavior description>    # TDD with mandatory approval
+/adr:adr <title>                          # Create Architecture Decision Record
+/refactor:tidy-first <change description>      # Separate structural from behavioral changes
 ```
 
 ## Available Skills
 
 ### 1. Test-Driven Development
 
-**Command**: `/test-first <behavior description>`
+**Command**: `/tdd:test-first <behavior description>`
 
 **Purpose**: Enforces TDD workflow with mandatory user approval before implementation.
 
@@ -33,7 +33,7 @@ Skills are invoked using slash commands in Claude Code:
 
 **Example**:
 ```bash
-/test-first when an invalid message is received it should be sent to the dead letter queue
+/tdd:test-first when an invalid message is received it should be sent to the dead letter queue
 ```
 
 **Why it matters**: The approval step is MANDATORY per testing.md when working with AI. This skill enforces that requirement, preventing implementation before you validate the test specification.
@@ -44,7 +44,7 @@ Skills are invoked using slash commands in Claude Code:
 
 ### 2. Architecture Decision Records
 
-**Command**: `/adr <title>`
+**Command**: `/adr:adr <title>`
 
 **Purpose**: Automates creation of properly formatted and numbered ADRs.
 
@@ -63,7 +63,7 @@ Skills are invoked using slash commands in Claude Code:
 
 **Example**:
 ```bash
-/adr kafka message serialization strategy
+/adr:adr kafka message serialization strategy
 ```
 
 **Output**: Creates `docs/adr/0037-kafka-message-serialization-strategy.md` with proper structure, Status: Proposed.
@@ -76,7 +76,7 @@ Skills are invoked using slash commands in Claude Code:
 
 ### 3. Tidy First - Separate Structural from Behavioral Changes
 
-**Command**: `/tidy-first <change description>`
+**Command**: `/refactor:tidy-first <change description>`
 
 **Purpose**: Enforces Beck's "Tidy First" methodology by separating refactoring from functionality changes into distinct commits.
 
@@ -98,7 +98,7 @@ Skills are invoked using slash commands in Claude Code:
 
 **Example**:
 ```bash
-/tidy-first optimize the message processing in KafkaConsumer
+/refactor:tidy-first optimize the message processing in KafkaConsumer
 ```
 
 **Output**: Two separate commits:
@@ -114,11 +114,11 @@ Skills are invoked using slash commands in Claude Code:
 ## Skill Categories
 
 ### Development Workflow Skills
-- **`/test-first`** - TDD with approval gate
-- **`/tidy-first`** - Safe refactoring workflow
+- **`/tdd:test-first`** - TDD with approval gate
+- **`/refactor:tidy-first`** - Safe refactoring workflow
 
 ### Documentation Skills
-- **`/adr`** - Architecture Decision Records
+- **`/adr:adr`** - Architecture Decision Records
 
 ### Specification Workflow Skills (Pre-existing)
 - **`/spec:requirements`** - Capture requirements
@@ -139,18 +139,18 @@ Skills are invoked using slash commands in Claude Code:
 
 ```
 Do you need to document an architectural decision?
-├─ Yes → /adr <title>
+├─ Yes → /adr:adr <title>
 └─ No ↓
 
 Are you adding new behavior or fixing a bug?
 ├─ Yes ↓
 │   └─ Does existing code need refactoring first?
-│       ├─ Yes → /tidy-first <description>
-│       └─ No → /test-first <behavior>
+│       ├─ Yes → /refactor:tidy-first <description>
+│       └─ No → /tdd:test-first <behavior>
 └─ No ↓
 
 Are you just refactoring with no behavior changes?
-├─ Yes → /tidy-first <description> (will create single refactor commit)
+├─ Yes → /refactor:tidy-first <description> (will create single refactor commit)
 └─ No → Use standard workflow
 ```
 
@@ -159,31 +159,31 @@ Are you just refactoring with no behavior changes?
 **Scenario 1: Adding a new feature**
 ```bash
 # If code is clean, use test-first
-/test-first when message fails validation it should log detailed error
+/tdd:test-first when message fails validation it should log detailed error
 
 # If code needs cleanup first, use tidy-first
-/tidy-first add validation logging with error details
+/refactor:tidy-first add validation logging with error details
 ```
 
 **Scenario 2: Implementing from a specification**
 ```bash
 # Part of spec workflow
 /spec:requirements 123
-/spec:design message-validation-strategy  # Uses /adr internally
+/spec:design message-validation-strategy  # Uses /adr:adr internally
 /spec:tasks
-/spec:implement  # Uses /test-first approach
+/spec:implement  # Uses /tdd:test-first approach
 ```
 
 **Scenario 3: Making architectural decision**
 ```bash
 # Standalone or part of spec
-/adr error-handling-strategy-for-kafka-consumer
+/adr:adr error-handling-strategy-for-kafka-consumer
 ```
 
 **Scenario 4: Optimizing existing code**
 ```bash
 # Refactor structure, then add optimizations
-/tidy-first optimize message batch processing for better throughput
+/refactor:tidy-first optimize message batch processing for better throughput
 ```
 
 ---
@@ -194,9 +194,9 @@ These skills enforce practices documented in `.agent_instructions/`:
 
 | Skill | Enforces | Reference |
 |-------|----------|-----------|
-| `/test-first` | TDD approval workflow | [testing.md](../../.agent_instructions/testing.md) lines 11-26 |
-| `/adr` | ADR creation standards | [documentation.md](../../.agent_instructions/documentation.md) lines 49-62 |
-| `/tidy-first` | Structural/behavioral separation | [code_style.md](../../.agent_instructions/code_style.md) lines 74-83 |
+| `/tdd:test-first` | TDD approval workflow | [testing.md](../../.agent_instructions/testing.md) lines 11-26 |
+| `/adr:adr` | ADR creation standards | [documentation.md](../../.agent_instructions/documentation.md) lines 49-62 |
+| `/refactor:tidy-first` | Structural/behavioral separation | [code_style.md](../../.agent_instructions/code_style.md) lines 74-83 |
 
 All three make **mandatory workflows enforceable** rather than just documented.
 
@@ -250,7 +250,7 @@ The body contains instructions for Claude Code to follow when the skill is invok
 ### Example 1: Test-First Development
 
 ```
-Developer: /test-first when a message is rejected it should be sent to dead letter queue
+Developer: /tdd:test-first when a message is rejected it should be sent to dead letter queue
 
 Claude:
 🔴 RED: Writing test When_message_is_rejected_should_send_to_dead_letter_queue
@@ -279,7 +279,7 @@ Suggested commit: feat: send rejected messages to dead letter queue
 ### Example 2: Architecture Decision Record
 
 ```
-Developer: /adr kafka consumer error handling strategy
+Developer: /adr:adr kafka consumer error handling strategy
 
 Claude:
 Next ADR number: 0037
@@ -305,7 +305,7 @@ Next: Review and commit: git commit -m "docs: add ADR for kafka consumer error h
 ### Example 3: Tidy First Refactoring
 
 ```
-Developer: /tidy-first optimize KafkaConsumer message processing
+Developer: /refactor:tidy-first optimize KafkaConsumer message processing
 
 Claude:
 Analyzing KafkaConsumer.cs...
@@ -354,7 +354,7 @@ Complete! Two commits created for easier review.
 
 1. **Use skills proactively**: Don't wait until you're stuck - use them from the start
 2. **Trust the process**: The approval gates and validations are there for good reasons
-3. **Combine skills**: Use `/adr` to document, `/test-first` to implement
+3. **Combine skills**: Use `/adr:adr` to document, `/tdd:test-first` to implement
 4. **Review skill output**: Always review what the skill produces before accepting
 5. **Iterate**: Skills support iteration - if categorization is wrong, adjust and continue
 
@@ -362,23 +362,23 @@ Complete! Two commits created for easier review.
 
 **Pattern 1: Feature Development**
 ```bash
-/adr <design decision>        # Document the approach
-/test-first <behavior>        # Implement with TDD
+/adr:adr <design decision>        # Document the approach
+/tdd:test-first <behavior>        # Implement with TDD
 # Repeat test-first for each behavior
 ```
 
 **Pattern 2: Refactoring + Feature**
 ```bash
-/tidy-first <optimization>    # Clean up + add feature
+/refactor:tidy-first <optimization>    # Clean up + add feature
 # Results in two commits: refactor + feat
 ```
 
 **Pattern 3: Specification-Driven**
 ```bash
 /spec:requirements <issue>    # Capture requirements
-/spec:design <focus>          # Uses /adr internally
+/spec:design <focus>          # Uses /adr:adr internally
 /spec:tasks                   # Break down work
-/spec:implement               # Uses /test-first approach
+/spec:implement               # Uses /tdd:test-first approach
 ```
 
 ---
@@ -398,10 +398,10 @@ Three new skills enforce Brighter's mandatory engineering practices:
 
 | Skill | Enforces | Creates |
 |-------|----------|---------|
-| `/test-first` | TDD with approval | Tests → Implementation → Refactoring |
-| `/adr` | Documented decisions | Numbered ADR files |
-| `/tidy-first` | Structural/behavioral separation | Two commits: refactor + feat |
+| `/tdd:test-first` | TDD with approval | Tests → Implementation → Refactoring |
+| `/adr:adr` | Documented decisions | Numbered ADR files |
+| `/refactor:tidy-first` | Structural/behavioral separation | Two commits: refactor + feat |
 
 **Key insight**: These skills make the **correct approach the easy path** by automating multi-step workflows and enforcing approval gates.
 
-**Try them**: Start with `/test-first` for your next feature or `/tidy-first` for your next optimization.
+**Try them**: Start with `/tdd:test-first` for your next feature or `/refactor:tidy-first` for your next optimization.

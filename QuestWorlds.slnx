@@ -1,6 +1,7 @@
 <Solution>
   <Folder Name="/src/">
-    <Project Path="src/QuestWorlds.DiceRoller/QuestWorlds.DiceRoller.csproj" />
+    <Project Path="src/QuestWorlds.Contest/QuestWorlds.Contest.csproj" />
+    <Project Path="src/QuestWorlds.Randomness/QuestWorlds.Randomness.csproj" />
     <Project Path="src/QuestWorlds.Framing/QuestWorlds.Framing.csproj" />
     <Project Path="src/QuestWorlds.InMemorySessionStore/QuestWorlds.InMemorySessionStore.csproj" />
     <Project Path="src/QuestWorlds.Outcome/QuestWorlds.Outcome.csproj" />
@@ -10,7 +11,9 @@
     <Project Path="src/QuestWorlds.Web/QuestWorlds.Web.csproj" />
   </Folder>
   <Folder Name="/tests/">
-    <Project Path="tests/QuestWorlds.DiceRoller.Tests/QuestWorlds.DiceRoller.Tests.csproj" />
+    <Project Path="tests/QuestWorlds.Architecture.Tests/QuestWorlds.Architecture.Tests.csproj" />
+    <Project Path="tests/QuestWorlds.Contest.Tests/QuestWorlds.Contest.Tests.csproj" />
+    <Project Path="tests/QuestWorlds.Randomness.Tests/QuestWorlds.Randomness.Tests.csproj" />
     <Project Path="tests/QuestWorlds.Framing.Tests/QuestWorlds.Framing.Tests.csproj" />
     <Project Path="tests/QuestWorlds.InMemorySessionStore.Tests/QuestWorlds.InMemorySessionStore.Tests.csproj" />
     <Project Path="tests/QuestWorlds.Outcome.Tests/QuestWorlds.Outcome.Tests.csproj" />

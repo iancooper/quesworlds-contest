@@ -1,8 +1,7 @@
 using Microsoft.AspNetCore.SignalR;
-using QuestWorlds.DiceRoller;
+
+using QuestWorlds.Contest;
 using QuestWorlds.Framing;
-using QuestWorlds.Outcome;
-using QuestWorlds.Resolution;
 using QuestWorlds.Session;
 
 namespace QuestWorlds.Web.Hubs;
@@ -14,31 +13,19 @@ namespace QuestWorlds.Web.Hubs;
 public class ContestHub : Hub<IContestHubClient>
 {
     private readonly ISessionCoordinator _sessionCoordinator;
-    private readonly IDiceRoller _diceRoller;
-    private readonly IContestResolver _contestResolver;
-    private readonly IOutcomeInterpreter _outcomeInterpreter;
-    private readonly IAmAContestFrameStore _frameStore;
+    private readonly IAmAContestCoordinator _contestCoordinator;
 
     /// <summary>
-    /// Creates a new instance of the ContestHub with the required dependencies.
+    /// Creates a new instance of the ContestHub with the required driving ports.
     /// </summary>
     /// <param name="sessionCoordinator">The session coordinator for managing sessions.</param>
-    /// <param name="diceRoller">The dice roller for generating random rolls.</param>
-    /// <param name="contestResolver">The contest resolver for calculating results.</param>
-    /// <param name="outcomeInterpreter">The outcome interpreter for creating display outcomes.</param>
-    /// <param name="frameStore">The frame store for persisting contest frames.</param>
+    /// <param name="contestCoordinator">The contest coordinator that runs a contest from framing to outcome.</param>
     public ContestHub(
         ISessionCoordinator sessionCoordinator,
-        IDiceRoller diceRoller,
-        IContestResolver contestResolver,
-        IOutcomeInterpreter outcomeInterpreter,
-        IAmAContestFrameStore frameStore)
+        IAmAContestCoordinator contestCoordinator)
     {
         _sessionCoordinator = sessionCoordinator;
-        _diceRoller = diceRoller;
-        _contestResolver = contestResolver;
-        _outcomeInterpreter = outcomeInterpreter;
-        _frameStore = frameStore;
+        _contestCoordinator = contestCoordinator;
     }
 
     /// <summary>
@@ -83,21 +70,12 @@ public class ContestHub : Hub<IContestHubClient>
     {
         try
         {
-            var session = await _sessionCoordinator.GetSessionAsync(sessionId);
-            if (session is null)
-            {
-                await Clients.Caller.Error($"Session '{sessionId}' not found");
-                return;
-            }
-
             //TODO: We could possibly move Rating.Parse within TargetNumber.FromRating to hide details
-            var frame = new ContestFrame(prize, TargetNumber.FromRating(Rating.Parse(resistanceTn)));
-            await _frameStore.SaveFrameAsync(sessionId, frame);
-
-            await _sessionCoordinator.TransitionSessionStateAsync(sessionId, SessionState.AwaitingPlayerAbility);
+            var resistance = TargetNumber.FromRating(Rating.Parse(resistanceTn));
+            var state = await _contestCoordinator.FrameContestAsync(sessionId, prize, resistance);
 
             await Clients.Group(sessionId).ContestFramed(prize, resistanceTn);
-            await Clients.Group(sessionId).SessionStateChanged(SessionState.AwaitingPlayerAbility);
+            await Clients.Group(sessionId).SessionStateChanged(state);
         }
         catch (Exception ex)
         {
@@ -115,21 +93,10 @@ public class ContestHub : Hub<IContestHubClient>
     {
         try
         {
-            var frame = await _frameStore.GetFrameAsync(sessionId);
-            if (frame is null)
-            {
-                await Clients.Caller.Error("No contest has been framed");
-                return;
-            }
-
-            var parsedRating = Rating.Parse(rating);
-            frame.SetPlayerAbility(abilityName, parsedRating);
-            await _frameStore.SaveFrameAsync(sessionId, frame);
-
-            await _sessionCoordinator.TransitionSessionStateAsync(sessionId, SessionState.ResolvingContest);
+            var state = await _contestCoordinator.SubmitAbilityAsync(sessionId, abilityName, Rating.Parse(rating));
 
             await Clients.Group(sessionId).AbilitySubmitted(abilityName, rating);
-            await Clients.Group(sessionId).SessionStateChanged(SessionState.ResolvingContest);
+            await Clients.Group(sessionId).SessionStateChanged(state);
         }
         catch (Exception ex)
         {
@@ -147,22 +114,13 @@ public class ContestHub : Hub<IContestHubClient>
     {
         try
         {
-            var frame = await _frameStore.GetFrameAsync(sessionId);
-            if (frame is null)
-            {
-                await Clients.Caller.Error("No contest has been framed");
-                return;
-            }
-
             if (!Enum.TryParse<ModifierType>(type, true, out var modifierType))
             {
                 await Clients.Caller.Error($"Invalid modifier type: {type}");
                 return;
             }
 
-            var modifier = new Modifier(modifierType, value);
-            frame.ApplyModifier(modifier);
-            await _frameStore.SaveFrameAsync(sessionId, frame);
+            await _contestCoordinator.ApplyModifierAsync(sessionId, new Modifier(modifierType, value));
 
             await Clients.Group(sessionId).ModifierApplied(type, value);
         }
@@ -180,35 +138,10 @@ public class ContestHub : Hub<IContestHubClient>
     {
         try
         {
-            var frame = await _frameStore.GetFrameAsync(sessionId);
-            if (frame is null)
-            {
-                await Clients.Caller.Error("No contest has been framed");
-                return;
-            }
+            var resolved = await _contestCoordinator.ResolveAsync(sessionId);
 
-            if (!frame.IsReadyForResolution)
-            {
-                await Clients.Caller.Error("Contest is not ready for resolution - player ability required");
-                return;
-            }
-
-            // Roll dice
-            var rolls = _diceRoller.Roll();
-
-            // Resolve contest
-            var result = _contestResolver.Resolve(frame, rolls);
-
-            // Interpret outcome
-            var outcome = _outcomeInterpreter.Interpret(result, frame);
-
-            await _sessionCoordinator.TransitionSessionStateAsync(sessionId, SessionState.ShowingOutcome);
-
-            await Clients.Group(sessionId).ContestResolved(outcome);
-            await Clients.Group(sessionId).SessionStateChanged(SessionState.ShowingOutcome);
-
-            // Clear the frame for potential new contest
-            await _frameStore.ClearFrameAsync(sessionId);
+            await Clients.Group(sessionId).ContestResolved(resolved.Outcome);
+            await Clients.Group(sessionId).SessionStateChanged(resolved.State);
         }
         catch (Exception ex)
         {
@@ -222,14 +155,15 @@ public class ContestHub : Hub<IContestHubClient>
     /// <param name="sessionId">The session ID.</param>
     public async Task StartNewContest(string sessionId)
     {
-        var session = await _sessionCoordinator.GetSessionAsync(sessionId);
-        if (session is null)
+        try
         {
-            await Clients.Caller.Error($"Session '{sessionId}' not found");
-            return;
-        }
+            var state = await _contestCoordinator.StartNewContestAsync(sessionId);
 
-        await _sessionCoordinator.TransitionSessionStateAsync(sessionId, SessionState.FramingContest);
-        await Clients.Group(sessionId).SessionStateChanged(SessionState.FramingContest);
+            await Clients.Group(sessionId).SessionStateChanged(state);
+        }
+        catch (Exception ex)
+        {
+            await Clients.Caller.Error(ex.Message);
+        }
     }
 }

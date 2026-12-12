@@ -4,7 +4,9 @@ Date: 2026-01-26
 
 ## Status
 
-Accepted
+Accepted — **superseded in part** by [ADR-0012](0012-contest-driving-port.md) and [ADR-0013](0013-randomness-driven-adapters.md).
+
+The module is now `QuestWorlds.Randomness`, a driven adapter. The dice-roller port is declared in `Resolution` as `IAmADiceRoller`, not in the adapter, and the web hub no longer calls it: `Contest` does (ADR-0012). The module also supplies `IAmARandomSource` for session ids (ADR-0013).
 
 ## Context
 

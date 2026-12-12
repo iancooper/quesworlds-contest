@@ -1,3 +1,5 @@
+using Microsoft.Extensions.DependencyInjection;
+using QuestWorlds.Randomness;
 using QuestWorlds.Session;
 
 namespace QuestWorlds.Session.Tests;
@@ -106,6 +108,9 @@ internal class SessionCoordinatorBuilder
 {
     public ISessionCoordinator Build()
     {
-        return SessionModule.CreateCoordinator(new InMemorySessionStore());
+        var services = new ServiceCollection();
+        services.AddRandomnessModule();
+        var random = services.BuildServiceProvider().GetRequiredService<IAmARandomSource>();
+        return SessionModule.CreateCoordinator(new InMemorySessionStore(), random);
     }
 }

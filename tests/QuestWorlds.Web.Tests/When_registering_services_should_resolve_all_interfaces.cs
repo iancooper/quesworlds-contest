@@ -1,5 +1,6 @@
 using Microsoft.Extensions.DependencyInjection;
-using QuestWorlds.DiceRoller;
+using QuestWorlds.Contest;
+using QuestWorlds.Randomness;
 using QuestWorlds.InMemorySessionStore;
 using QuestWorlds.Outcome;
 using QuestWorlds.Resolution;
@@ -16,6 +17,7 @@ public class When_registering_services_should_resolve_all_interfaces
         var services = new ServiceCollection();
         services.AddSessionModule();
         services.AddInMemorySessionStore();
+        services.AddRandomnessModule();
 
         // Act
         var provider = services.BuildServiceProvider();
@@ -26,15 +28,30 @@ public class When_registering_services_should_resolve_all_interfaces
     }
 
     [Fact]
-    public void Should_resolve_IDiceRoller()
+    public void Should_resolve_IAmARandomSource()
     {
         // Arrange
         var services = new ServiceCollection();
-        services.AddDiceRollerModule();
+        services.AddRandomnessModule();
 
         // Act
         var provider = services.BuildServiceProvider();
-        var roller = provider.GetService<IDiceRoller>();
+        var source = provider.GetService<IAmARandomSource>();
+
+        // Assert
+        Assert.NotNull(source);
+    }
+
+    [Fact]
+    public void Should_resolve_IAmADiceRoller()
+    {
+        // Arrange
+        var services = new ServiceCollection();
+        services.AddRandomnessModule();
+
+        // Act
+        var provider = services.BuildServiceProvider();
+        var roller = provider.GetService<IAmADiceRoller>();
 
         // Assert
         Assert.NotNull(roller);
@@ -68,5 +85,25 @@ public class When_registering_services_should_resolve_all_interfaces
 
         // Assert
         Assert.NotNull(interpreter);
+    }
+
+    [Fact]
+    public void Should_resolve_IAmAContestCoordinator()
+    {
+        // Arrange
+        var services = new ServiceCollection();
+        services.AddSessionModule();
+        services.AddInMemorySessionStore();
+        services.AddRandomnessModule();
+        services.AddResolutionModule();
+        services.AddOutcomeModule();
+        services.AddContestModule();
+
+        // Act
+        var provider = services.BuildServiceProvider();
+        var coordinator = provider.GetService<IAmAContestCoordinator>();
+
+        // Assert
+        Assert.NotNull(coordinator);
     }
 }

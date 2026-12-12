@@ -4,16 +4,18 @@
     <ProjectReference Include="..\QuestWorlds.Session\QuestWorlds.Session.csproj" />
     <ProjectReference Include="..\QuestWorlds.InMemorySessionStore\QuestWorlds.InMemorySessionStore.csproj" />
     <ProjectReference Include="..\QuestWorlds.SqliteSessionStore\QuestWorlds.SqliteSessionStore.csproj" />
+    <ProjectReference Include="..\QuestWorlds.Contest\QuestWorlds.Contest.csproj" />
     <ProjectReference Include="..\QuestWorlds.Framing\QuestWorlds.Framing.csproj" />
     <ProjectReference Include="..\QuestWorlds.Resolution\QuestWorlds.Resolution.csproj" />
     <ProjectReference Include="..\QuestWorlds.Outcome\QuestWorlds.Outcome.csproj" />
-    <ProjectReference Include="..\QuestWorlds.DiceRoller\QuestWorlds.DiceRoller.csproj" />
+    <ProjectReference Include="..\QuestWorlds.Randomness\QuestWorlds.Randomness.csproj" />
   </ItemGroup>
 
   <PropertyGroup>
     <TargetFramework>net9.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <QuestWorldsModuleRole>DrivingAdapter</QuestWorldsModuleRole>
   </PropertyGroup>
 
 </Project>
