@@ -403,7 +403,7 @@ The coordinator's tests (4.3–4.8) share one arrangement. A real container is b
 
 ## Phase 6: Finishing
 
-- [ ] **6.1 Document the roles and the rules** *(docs)*
+- [x] **6.1 Document the roles and the rules** *(docs)*
   - README *Design* table: add a **Role** column, add `Contest`, and replace `DiceRoller` with `Randomness` (*"Supplies the app's randomness: dice rolls and session-id choices"*) (AC11)
   - README: one paragraph naming the eight rules and pointing to `tests/QuestWorlds.Architecture.Tests` as the definitive statement of the rules (AC11)
   - Module READMEs: add `src/QuestWorlds.Contest/README.md`, update the Randomness module's README, and update `Session`'s README (it gains the random-source port)
